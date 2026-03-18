@@ -398,7 +398,7 @@
 \def\chapter{%
    \printchapternotes
    \if@openright\cleardoublepage\else\clearpage\fi
-   % \thispagestyle{empty}%
+   \thispagestyle{myheadings}%
    \global\@topnum\z@
    \@afterindenttrue
    % \let\\\relax

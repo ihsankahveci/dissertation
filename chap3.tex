@@ -1,0 +1,826 @@
+% \chapter{Social Media Recruitment for Hard-to-Reach Populations: A Pilot Study of People Who Use Drugs}
+
+\chapter{Combining Social Media Recruitment with Aggregated Relational Data to Study People Who Use Drugs}
+
+% Chapter 3 Preamble
+% Place this after the chapter heading and before the main text
+
+\setcounter{section}{-1}
+\section{Preamble}
+
+This chapter is currently in manuscript preparation, and this preamble provides additional context for the study within the dissertation.
+
+This chapter presents the data report from a survey of people who use drugs in King County, Washington, including a pilot data collection conducted November 21--23, 2025, and the full data collection conducted February 24 -- March 11, 2026.
+
+This project originated when one of my committee members, Tyler McCormick, asked if I could lead a survey data collection effort, given my expertise in social media recruitment and network-based survey instruments such as aggregated relational data. As someone who has been passionate about harm reduction research, I welcomed the opportunity. Since writing the first chapter of this dissertation, a substantial body of literature has emerged on how to improve the quality and representativeness of social media samples. With our team's diverse expertise spanning survey methodology, harm reduction, and platform-based recruitment, this chapter represents my attempt to apply the lessons of that growing literature --- alongside everything I learned from my first two chapters --- to conduct a high-quality survey of a hard-to-reach population using social media advertisements.
+
+Within the dissertation, this chapter brings together the core themes of the preceding chapters: online recruitment, network data collection, and attention to Total Survey Error. Where Chapter 1 evaluated an existing social media sample and Chapter 2 examined measurement error in a network sampling design, this chapter applies those insights to an original data collection effort.
+
+An earlier version of this work was presented internally at the Max Planck Institute for Demographic Research 2025 Annual Academy. I am grateful to my co-authors --- Brittany Blanchard, McKenna Parnes, JW Schneider, and Tyler McCormick --- for their contributions and guidance throughout this project. The study design, survey instrument development, data collection, all statistical analyses, and the writing are my own work; my co-authors provided subject matter expertise in harm reduction, methodological guidance on survey design and recruitment, and editorial feedback.
+
+% Chapter 3 content.
+\section{Introduction}
+
+Understanding the social networks of stigmatized populations 
+remains one of the most persistent methodological challenges in the 
+social sciences. 
+People who use drugs (PWUD) represent a particularly consequential 
+case: nearly 20 million Americans use opioids or stimulants 
+non-medically 
+\parencite{substance_abuse_and_mental_health_services_administration_results_2023}, 
+overdose deaths exceed 107,000 annually 
+\parencite{ahmad_provisional_2024}, 
+and the social networks through which harm reduction resources might 
+reach those at greatest risk remain poorly characterized. 
+Yet two methodological barriers have prevented researchers from 
+studying these networks at scale. 
+Standard survey recruitment methods---household surveys---struggle 
+to reach people who avoid institutional contact due to stigma, fear 
+of legal repercussions, or lack of stable housing. 
+Administrative data and facility-based samples capture only a narrow 
+segment of this population, typically those with the most severe 
+substance use disorders who are already engaged with healthcare or 
+criminal justice systems \cite{bouchard_back_2018}. 
+Conventional approaches to social network data collection compound 
+the problem: most quantitative network methods require respondents to 
+enumerate specific connections, a process that is financially and 
+logistically infeasible for populations that are geographically 
+dispersed, socially marginalized, or difficult to locate through 
+standard sampling frames 
+\parencite{breza_consistently_2023}.
+
+This study addresses both barriers by combining two recent 
+methodological innovations. 
+The first is social media advertisement recruitment. 
+Facebook and Instagram advertisements, managed through Meta's 
+Marketing API, have demonstrated effectiveness in recruiting 
+populations where traditional methods fall short, including cannabis 
+users \parencite{borodovsky_studying_2018}, former smokers 
+\parencite{carter-harris_beyond_2016}, and other hard-to-reach groups 
+\parencite{zindel_social_2023}. 
+The platform's demographic targeting capabilities, combined with 
+conversion-optimized campaign objectives and quota sampling 
+strategies, enable researchers to recruit balanced samples from 
+specific geographic areas at costs well below those of traditional 
+survey methods \parencite{neundorf_how_2023, grow_addressing_2020}. 
+Reported costs per completed interview in existing studies range 
+from \$0.52 for Polish migrants \parencite{potzschke_migrant_2017} 
+to \$17.00 for parents of children with cancer 
+\parencite{akard_facebook_2015}, with most studies falling toward the 
+lower end of this range \parencite{zindel_social_2023}. 
+Despite these advantages, important questions remain about the 
+approach's effectiveness for recruiting people who use 
+drugs---a population whose relationship to social media platforms, 
+willingness to disclose stigmatized behaviors online, and demographic 
+composition may differ from previously studied groups.
+
+The second innovation is aggregated relational data (ARD) collection. 
+Rather than asking participants to enumerate specific social contacts, 
+ARD methods ask respondents to estimate how many people they know who 
+possess particular characteristics---for example, how many people they 
+know who use opioids, who belong to a certain age group, or who work 
+in a particular occupation. 
+These responses can be used with latent space models to estimate 
+network features such as degree and centrality without requiring 
+complete or even partial network data 
+\parencite{breza_consistently_2023}. 
+ARD is substantially more cost-effective and logistically feasible 
+to implement than traditional network methods, while delivering 
+comparable analytical power. 
+For stigmatized populations, ARD carries an additional advantage: 
+respondents report aggregate counts rather than identifying specific 
+individuals, reducing both the social risk of participation and 
+concerns about confidentiality.
+
+Combining social media recruitment with ARD collection creates a 
+methodological framework well-suited to the current overdose crisis, 
+where understanding PWUD networks has direct implications for harm 
+reduction dissemination. 
+Social networks shape health-related behaviors and access to vital 
+information 
+\parencite{thoits_mechanisms_2011, granovetter_strength_1973}. 
+Prior research has shown that peer involvement in harm reduction can 
+increase service access, promote safer behaviors, and reduce stigma 
+\parencite{hoffman_peer-educator_2013, latkin_dynamic_2013}, 
+and that people who use drugs will carry naloxone and reverse 
+overdoses when adequately trained 
+\parencite{clark_systematic_2014}. 
+Strong ties---characterized by emotional intensity, intimacy, and 
+trust---are effective for promoting behavior change 
+\parencite{centola_experimental_2011}, while weak ties provide access 
+to nonredundant information and bridge otherwise disconnected groups 
+\parencite{elkhalifa_social_2020}. 
+Yet most network research on substance use has focused narrowly on 
+people who inject drugs \parencite{bouchard_back_2018}, even though 
+smoking has become the most common route of administration associated 
+with overdose death \parencite{tanz_routes_2024}. 
+Applying ARD methods to a broader PWUD population recruited through 
+social media addresses a gap that conventional approaches have left 
+open.
+
+We recruited 709 people who use drugs in King County, Washington 
+through Facebook and Instagram conversion campaigns using neutral 
+imagery, monetary incentives, and quota sampling across age and 
+gender categories. 
+King County provides a strong setting for this research: the county 
+encompasses urban and rural areas with a diverse demographic 
+composition and maintains detailed public health data on overdose 
+deaths by age, gender, and race 
+\parencite{king_county_public_health_harm_nodate}. 
+Participants completed an online survey containing ARD questions that 
+captured both trusted close contacts and broader acquaintances, along 
+with demographic information, substance use history, and social media 
+activity data.
+
+This paper documents the recruitment methodology, evaluates campaign 
+performance against existing benchmarks, and characterizes the 
+resulting sample. 
+We assess whether social media advertisements can recruit a diverse 
+sample of PWUD at competitive cost, whether the sample captures 
+substance use patterns consistent with national estimates, and 
+whether ARD methods reveal meaningful variation in network structure. 
+We also report on methodological refinements developed through an 
+initial pilot campaign that informed the design of the full-scale 
+data collection. 
+These findings provide a methodological foundation for researchers 
+seeking to apply similar approaches to other stigmatized or hidden 
+populations.
+
+\section{Background}
+
+\subsection{Facebook Ads Surveys: Best Practices}
+
+Based on a comprehensive literature review of online surveys, Facebook's Marketing API has emerged as the most promising and extensively studied option for recruiting hard-to-reach populations \parencite{king_county_public_health_public_nodate}. 
+The platform covers both Facebook and Instagram, with a combined user base of approximately 239 million monthly active users in the United States on Facebook and 140 million on Instagram. 
+Facebook and Instagram collectively boast a vast and diverse user base, making them potent platforms for survey recruitment. 
+The well-documented usage of these platforms allows researchers to compare results with similar studies to assess sample quality, and the platform has proven to be the most cost-effective option based on price per respondent.
+
+Recent studies have established several best practices for using Facebook Ads in survey research. 
+First, campaign objectives matter significantly for sample quality. 
+Conversion campaigns, which involve the survey platform notifying Facebook upon survey completion, yield higher-quality responses and more balanced samples compared to Traffic or Engagement campaigns \parencite{neundorf_advertising_2025}. 
+The conversion approach allows the algorithm to optimize for completed surveys rather than just clicks, improving both completion rates and sample representativeness.
+
+Second, ad design choices substantially impact recruitment outcomes. 
+Researchers face a strategic decision between thematic images that directly reference the study topic (such as images of naloxone or drug-related content) versus neutral images emphasizing general health participation and incentives. 
+Thematic images can attract target audiences more effectively and potentially reduce costs, but may result in unbalanced samples with higher percentages of the target population than desired. 
+In contrast, neutral images combined with participation incentives can yield samples more closely resembling population averages without significantly increasing costs \parencite{neundorf_how_2023}. 
+Recent analyses have dispelled concerns about reduced attention from respondents motivated by incentives, though determining appropriate incentive levels requires careful calibration. 
+Research indicates that the perceived chance of winning does not impact effectiveness as long as the expected value remains constant \parencite{neundorf_how_2023}.
+
+Third, demographic targeting strategies require careful consideration. 
+Meta Ads operate hierarchically, with the platform optimizing performance across ad sets. 
+Creating separate ad sets for each demographic category is standard practice, though this approach can escalate campaign costs. 
+Facebook's targeting capabilities are generally reliable for demographic characteristics like age, gender, and location, but less reliable for other criteria. 
+Researchers often need to manually adjust ad set budgets and schedules to ensure adequate recruitment across target groups, as equal budget allocation does not guarantee equal numbers of respondents from each category \parencite{grow_addressing_2020}.
+
+The cost structure of social media advertising follows a dynamic bidding system, with costs per click and engagement fluctuating daily based on competitive demand. 
+While researchers can set campaign budgets, they cannot directly control the number of clicks or completions generated. 
+Despite this variability, studies consistently conclude that social media approaches are highly cost-effective. 
+Reported costs per completed interview range from \$0.52 for Polish migrants \parencite{potzschke_migrant_2017} to just under \$17.00 for parents of children with cancer \parencite{akard_facebook_2015}, with most studies falling in the lower range of this spectrum \parencite{zindel_social_2023}.
+
+\subsection{Social Media Surveys on Hard-to-Reach Populations}
+
+Researchers have successfully employed Facebook advertising to recruit various hard-to-reach populations for survey research. 
+Studies have demonstrated the platform's effectiveness in reaching cannabis users \parencite{borodovsky_studying_2018} and former smokers \parencite{carter-harris_beyond_2016}, as well as other populations where traditional recruitment methods typically fall short. 
+Beyond substance use populations, researchers have successfully recruited young smokers, cannabis cultivators, heavy-drinking smokers, mothers who experienced domestic violence, men seeking mental health services, and Polish migrants using Facebook Ads \parencite{zindel_social_2023}.
+
+The platform offers particular advantages for populations that may be difficult to reach through traditional methods due to stigma, geographic dispersion, or distrust of formal institutions. 
+However, researchers must carefully consider potential biases inherent in social media recruitment. 
+Three primary concerns warrant attention: nonresponse error, population coverage, and algorithmic bias.
+
+Population coverage represents a fundamental challenge. 
+A digital divide may exclude individuals lacking internet access or those not using social media, potentially leading to under-representation of older adults, lower-income populations, and those in rural areas \parencite{blank_representativeness_2017, ribeiro_how_2020}. 
+Facebook and Instagram users may differ systematically from non-users in ways that affect study outcomes. 
+For example, in some demographic categories, Facebook estimates more monthly active users than actual population estimates, suggesting potential double-counting or other measurement issues that researchers must consider when interpreting results.
+
+Self-selection bias compounds coverage issues. 
+Individuals who engage with social media advertisements and choose to participate in surveys might differ systematically from those who scroll past or actively avoid research participation. 
+This selection process operates at multiple levels: first in who uses the platforms, then in who sees the advertisements (determined partly by the platform's algorithms), and finally in who chooses to click and complete surveys. 
+Platform algorithms may preferentially display ads to users more likely to engage, creating non-random samples even within the population of platform users \parencite{baker_summary_2013, bradley_unrepresentative_2021}.
+
+Social desirability bias presents particular concerns for sensitive topics like drug use. 
+Respondents might underreport or overreport behaviors to align with perceived social norms, even in anonymous online surveys \parencite{krumpal_determinants_2013}. 
+The relatively impersonal nature of online surveys may reduce some social desirability effects compared to in-person interviews, but these concerns remain relevant, particularly for highly stigmatized behaviors.
+
+Despite these challenges, social media recruitment offers significant methodological advantages. 
+The approach enables rapid recruitment at scale, provides access to populations that might be impossible to reach through traditional methods, and allows for sophisticated targeting strategies. 
+The key to successful implementation lies in recognizing potential biases, implementing strategies to mitigate them (such as careful ad design and weighting adjustments), and transparently reporting limitations alongside findings.
+
+For people who use drugs specifically, social media recruitment addresses several traditional barriers. 
+The anonymous nature of online participation may reduce concerns about legal consequences or judgment. 
+The ability to complete surveys at times and locations of participants' choosing removes logistical barriers that might prevent participation in facility-based research. 
+Geographic targeting enables researchers to recruit from specific communities while maintaining participant anonymity, supporting both local relevance and privacy protection.
+
+\section{Data and Methods}
+
+\subsection{Study Design and Recruitment Strategy}
+
+\subsubsection{Study Population and Eligibility Criteria}
+
+We confined our study population to King County, Washington, to ensure a high-quality sample and cost-effective recruitment. 
+King County offers several advantages for this research. 
+The county encompasses both urban and rural areas, providing a diverse demographic mix. 
+Additionally, King County provides up-to-date data on overdose-related deaths categorized by age, gender, and race, which serves as a critical quality check for our sample \cite{king_county_public_health_public_nodate}.
+
+Eligibility criteria for participation included: (1) adults aged 18 and over, (2) current residence in King County, Washington, (3) English proficiency, (4) access to a stable internet connection for approximately one hour, and (5) lifetime use of stimulants and/or opioids for non-medical purposes. 
+We defined stimulant use as ever having used methamphetamine, cocaine, crack, or any prescription stimulant (like Adderall or Ritalin) to get high or for a non-prescribed reason. 
+We defined opioid use as ever having used fentanyl, heroin, or any prescription opioid (like Percocet or oxycodone) to get high or for a non-prescribed reason.
+
+\subsubsection{Meta Ads Campaign Structure}
+
+Based on a comprehensive literature review of online surveys, Meta's Marketing API emerged as the most promising and extensively studied option for recruiting hard-to-reach populations \parencite{zindel_social_2023}. 
+The platform covers both Facebook and Instagram, and its well-documented usage allows us to compare our results with similar studies to assess sample quality. 
+Moreover, it is the most cost-effective platform based on the price per respondent. 
+Researchers have successfully used Facebook to survey similar populations such as cannabis users \parencite{borodovsky_studying_2018} and people who smoke(d) \parencite{machado_facebook_2019}, as well as other hard-to-reach populations.
+
+We conducted a pilot recruitment campaign from November 21--23, 2024, 
+followed by full-scale data collection from February 24 to March 11, 2026. 
+We selected Conversion campaigns as our campaign objective, as recent 
+studies suggest they yield higher-quality responses and balanced samples 
+\parencite{neundorf_how_2023}. 
+Conversion campaigns involve the survey platform (Qualtrics) notifying 
+Facebook Ads upon survey completion, which allows the algorithm to 
+optimize for completed surveys rather than just clicks.
+
+We created 16 ad sets using a hierarchical structure to optimize performance across demographic categories. 
+This structure included four age categories (18-24, 25-44, 45-64, 65+) and two gender categories (male, female), with each combination replicated for both Facebook and Instagram platforms. 
+We used two variants of neutral health and wellness images that emphasized participation in a health study (see Appendix ~\ref{fig:recruitment1} and~\ref{fig:recruitment2}). 
+The ad creative featured messaging for the ``UW Health and Wellness Study,'' advertised a 25-minute survey duration, and offered a monetary incentive for participation.
+
+We allocated a total budget of \$40 for the advertising campaign. 
+The cost per click and engagement was determined by daily fluctuating bid prices, as platforms offer advertising slots based on a competitive bidding system. 
+While we could set a budget for ad campaigns, we had no control over the number of clicks generated by an ad.
+
+\subsubsection{Screening and Consent Procedure}
+
+We implemented a two-stage recruitment process. 
+Participants first accessed a brief screening questionnaire through our social media advertisements. 
+Upon clicking the advertisement, potential participants were provided with electronic copies of informed consent documents and research team contact information to ask any questions. 
+After providing consent, participants completed the screening questionnaire, which assessed age, race, ethnicity, gender, county of residence, and lifetime use of stimulants and opioids.
+
+We asked two specific questions to determine substance use eligibility:
+
+\begin{enumerate}
+    \item ``In your lifetime, have you ever used methamphetamine, cocaine, crack, or any prescription stimulant (like Adderall or Ritalin) to get high or for a non-prescribed reason?'' (Response options: Yes, No, Prefer not to answer)
+    
+    \item ``In your lifetime, have you ever used fentanyl, heroin, or any prescription opioid (like Percocet or oxycodone) to get high or for a non-prescribed reason?'' (Response options: Yes, No, Prefer not to answer)
+\end{enumerate}
+
+Participants who answered ``Yes'' to either question and met all other eligibility criteria were invited to complete the full survey. 
+We used screening data to ensure adequate sampling of specific demographic groups and to track our recruitment funnel. 
+The University of Washington Institutional Review Board (STUDY00021777) reviewed all procedures and materials and designated these research activities as exempt.
+
+\subsubsection{Incentive Structure}
+
+We initially offered participants a \$10 Tango Reward Card for completing the full survey. 
+Tango Reward Cards allow recipients to choose from partnered brands or receive a virtual Mastercard. 
+During the initial recruitment period, we observed a response rate that exceeded market expectations, resulting in rapid recruitment that made budget management challenging. 
+Based on this observation and comparison to market rates for similar online surveys, we reduced the incentive to \$5 for subsequent data collection periods. 
+This adjustment allowed for more controlled recruitment pacing while maintaining adequate participation rates.
+
+\subsection{Sampling Strategy and Weighting Plan}
+
+\subsubsection{Quota Sampling Approach}
+
+We employed a quota sampling strategy \parencite{zhang_quota_2020} to ensure balanced representation across key demographic categories. 
+Meta Ads operate hierarchically, optimizing the performance of ad sets. 
+Creating separate ad sets for each demographic category is standard practice, though it can increase campaign costs. 
+By focusing on a smaller geographic area (King County), we could omit location controls and concentrate on age and gender categories. 
+We created four age categories (18-24, 25-44, 45-64, 65+) and two gender categories (male, female), replicating this schema for both Facebook and Instagram to ensure comprehensive coverage \parencite{kuhne_using_2020}.
+
+Equal budget allocation does not guarantee an equal number of respondents from each group. 
+Researchers often need to manually adjust their ad set budgets and schedules to ensure recruitment of the appropriate number of participants from each group. 
+Facebook's targeting does not always deliver as promised, though demographic targets such as age, gender, and location are generally more reliable than other criteria. 
+Using specific targeting parameters might increase the overall costs of the campaign. 
+Due to concern regarding the accuracy of education targeting, we opted not to use it \cite{theodoridis_assessing_2015, grow_is_2022}. 
+
+\subsubsection{Weighting Adjustments}
+
+Social media samples are prone to selection bias due to the unequal representation of subpopulations on platforms like Facebook and Instagram. 
+Since participation is voluntary and restricted to platform users, there is a risk that our sample may systematically differ from the target population. 
+Moreover, these samples often overrepresent highly active users, introducing additional response bias. 
+To address these concerns, we compare the demographic characteristics of our sample against baseline data from county-specific census and public health data \parencite{king_county_public_health_public_nodate}.
+
+To improve the representativeness of our sample, we calculate sampling weights as the product of post-stratification and design weights. 
+For post-stratification weights, we use sample demographics (age, sex, race, ethnicity, and education) and employ iterative proportional fitting (raking) to match our sample with the population distribution provided by the American Community Survey 5-year estimates for King County. 
+For design weights, we employ the methodology of the COVID-19 Trends and Impacts Survey \parencite{salomon_us_2021}, which adjusted for variations in user activity. 
+Since we lack access to internal platform data, we use self-reported activity measures and metadata (such as device type and time of survey completion) to estimate user activity and calculate weights.
+
+We ask participants specific questions regarding their daily or weekly social media use to adjust for over or under-activity. 
+For example, we ask: ``Considering the last 7 days, on average, how many hours per day have you spent on Facebook/Instagram?'' 
+This approach follows the methodology successfully implemented in the COVID-19 Trends and Impacts Survey conducted in partnership with Facebook \parencite{salomon_us_2021}.
+
+\subsubsection{Addressing Selection Bias}
+
+We recognize several potential sources of bias in our recruitment approach. 
+First, a digital divide may exclude individuals lacking internet access or those not using social media, leading to the under-representation of older adults, lower-income populations, and those in rural areas \parencite{blank_representativeness_2017, ribeiro_how_2020, freese_online_2025}. 
+Second, self-selection bias is a concern, as individuals who engage with social media ads and surveys might differ systematically from those who do not, potentially skewing the results. 
+This bias is compounded by the platform's algorithms, which might preferentially display ads to users more likely to engage, thereby creating a non-random sample. 
+Lastly, social desirability bias could affect responses, especially on sensitive topics like drug use, where respondents might underreport or overreport behaviors to align with perceived social norms \parencite{krumpal_determinants_2013}.
+
+To assess the extent of selection bias, we compare our sample characteristics to multiple reference datasets. 
+We use the National Survey on Drug Use and Health (NSDUH) for national estimates of substance use patterns, surveys from the National Institute on Drug Abuse (NIDA) for specific drug use behaviors, and the American Community Survey (ACS) 5-year estimates for King County demographic characteristics. 
+These comparisons allow us to identify which demographic groups are over or underrepresented in our sample and to assess whether our weighting adjustments successfully address these imbalances.
+
+The reliability of Facebook's user estimates is also not entirely clear. 
+For example, in younger age categories, Facebook estimates more users than the actual population estimates reported by the Office of Financial Management for Washington State. 
+This discrepancy suggests that platform-based recruitment may face inherent limitations in reaching certain populations. Recognizing and addressing these potential biases is crucial for enhancing the reliability and validity of our survey findings.
+
+\section{Results}
+
+\subsection{Campaign Performance and Recruitment Outcomes}
+
+We conducted our recruitment campaign from February 24 to March 11, 2026, 
+allocating a total budget of \$1,782.42 across 16 ad sets targeting 
+specific age and gender combinations on Facebook and Instagram. 
+The campaign generated 110,987 impressions and reached 51,848 unique 
+individuals. 
+Ultimately, 709 individuals met all eligibility criteria, resulting in 
+an ad cost of \$2.51 per eligible participant (plus a \$5 electronic 
+gift card incentive). 
+This figure remains well within the range of costs reported in previous 
+Facebook Ads recruitment studies, which range from \$0.52 to \$17.00 
+per completed interview \parencite{zindel_social_2023}.
+
+Campaign performance varied considerably across demographic groups. 
+Among Instagram ad sets, the 18--24 age group generated the highest 
+reach for both men (4,605) and women (5,925), while the 65+ group 
+showed the most limited reach for both men (1,545) and women (1,634). 
+A similar pattern held on Facebook, where the 18--24 women ad set 
+reached 2,235 individuals compared to only 1,382 for men aged 65 and 
+older. 
+Across both platforms, younger age groups consistently outperformed 
+older ones in total reach, reflecting the demographic composition of 
+active social media users.
+
+\subsection{Sample Characteristics}
+
+\subsubsection{Demographics}
+
+Our sample of 709 participants skewed toward middle-aged adults (Table~\ref{tab:c3_demographics}).
+The 25--34 and 35--44 age groups comprised the majority of respondents (42.6\% and 32.0\%, respectively),
+while individuals aged 55--64 and 65 or older were substantially underrepresented (1.8\% and 3.0\%, respectively).
+This age distribution diverges from our intended quota sampling strategy, which aimed for balanced representation across age categories.
+The paucity of older respondents reflects both platform demographic composition and differential engagement with health research advertisements across age groups.
+
+Gender distribution revealed 66.6\% men and 32.0\% women.
+A small proportion (1.4\%) identified with other gender categories, including non-binary, transgender,
+more than one gender, or a culturally specific identity such as Two-Spirit.
+This male predominance aligns with national patterns showing higher rates of non-medical drug use among men
+\parencite{substance_abuse_and_mental_health_services_administration_results_2023},
+though the magnitude of difference suggests potential selection effects in our recruitment approach.
+
+The sample demonstrated substantial racial and ethnic diversity.
+White individuals comprised the largest racial group (49.7\%), followed by Black or African American individuals (20.6\%),
+Asian individuals (5.1\%), Hispanic or Latina/e/o individuals (4.9\%), and American Indian or Alaska Native individuals (3.1\%).
+This distribution differs from King County's overall population, where White individuals comprise approximately 61\%
+and Black individuals comprise approximately 7\% of residents \parencite{us_census_bureau_american_2024}.
+The overrepresentation of Black respondents is particularly noteworthy given documented disparities in overdose
+mortality affecting Black communities \parencite{spencer_drug_2023}.
+
+Educational attainment was relatively high in our sample.
+The largest group held a bachelor's degree (42.9\%), followed by those with some college but no degree (16.8\%)
+and those with a high school diploma or GED (10.2\%).
+Graduate or professional degree holders comprised 6.4\% of the sample, and associate's or technical degree holders comprised 9.0\%.
+Only 1.6\% reported some high school or less.
+This educational profile likely reflects the broader tendency of online survey samples to overrepresent
+more educated respondents \parencite{blank_representativeness_2017}.
+
+Most participants were employed, with 56.7\% working full-time and 16.4\% working part-time.
+Unemployment was reported by 6.1\% of respondents, while smaller proportions were retired (3.4\%),
+students (2.7\%), or homemakers (0.7\%).
+This employment distribution is consistent with a sample that skews toward working-age adults,
+particularly the 25--44 age group that dominates our sample.
+
+Household income was broadly distributed across the middle range.
+The most common bracket was \$75,000--\$99,999 (25.3\%), followed by \$50,000--\$74,999 (17.4\%)
+and \$100,000--\$149,999 (14.4\%).
+Lower-income respondents were also represented, with 11.9\% reporting household incomes below \$25,000
+and another 11.9\% in the \$25,000--\$49,999 range.
+Only 5.2\% reported incomes of \$150,000 or more.
+The income distribution broadly reflects King County's relatively high cost of living,
+though the underrepresentation of the lowest income brackets warrants attention given
+the association between economic marginalization and drug use risk
+\parencite{substance_abuse_and_mental_health_services_administration_results_2023}.
+
+\begin{table}[ht]
+\centering
+\caption{Sample Demographic Characteristics (N = 709)}
+\label{tab:c3_demographics}
+\tagpdfsetup{table/header-rows={1}}
+\begin{tabular}{llrr}
+\toprule
+\textbf{Variable} & \textbf{Category} & \textbf{N} & \textbf{\%} \\
+\midrule
+Age & 18--24 & 81 & 11.4 \\
+    & 25--34 & 302 & 42.6 \\
+    & 35--44 & 227 & 32.0 \\
+    & 45--54 & 65 & 9.2 \\
+    & 55--64 & 13 & 1.8 \\
+    & 65 or older & 21 & 3.0 \\
+\midrule
+Gender & Man & 472 & 66.6 \\
+       & Woman & 227 & 32.0 \\
+       & Other (non-binary, transgender, & 10 & 1.4 \\
+       & \quad more than one gender, Two-Spirit) & & \\
+\midrule
+Race/Ethnicity & White & 352 & 49.7 \\
+               & Black or African American & 146 & 20.6 \\
+               & Asian & 36 & 5.1 \\
+               & Hispanic or Latina/e/o & 35 & 4.9 \\
+               & American Indian or Alaska Native & 22 & 3.1 \\
+               & Multiracial & 20 & 2.8 \\
+               & Native Hawaiian or Pacific Islander & 4 & 0.6 \\
+               & Middle Eastern or North African & 2 & 0.3 \\
+\midrule
+Education & Bachelor's degree & 304 & 42.9 \\
+          & Some college, no degree & 119 & 16.8 \\
+          & High school diploma or GED & 72 & 10.2 \\
+          & Associate's or technical degree & 64 & 9.0 \\
+          & Graduate or professional degree & 45 & 6.4 \\
+          & Some high school or less & 11 & 1.6 \\
+\midrule
+Employment & Working full-time & 402 & 56.7 \\
+           & Working part-time & 116 & 16.4 \\
+           & Unemployed, looking for work & 43 & 6.1 \\
+           & Retired & 24 & 3.4 \\
+           & Student & 19 & 2.7 \\
+           & Homemaker or stay-at-home parent & 5 & 0.7 \\
+           & Other & 8 & 1.1 \\
+\midrule
+Income & \$75,000--\$99,999 & 179 & 25.3 \\
+       & \$50,000--\$74,999 & 123 & 17.4 \\
+       & \$100,000--\$149,999 & 102 & 14.4 \\
+       & \$25,000--\$49,999 & 84 & 11.9 \\
+       & Less than \$25,000 & 84 & 11.9 \\
+       & \$150,000 or more & 37 & 5.2 \\
+\bottomrule
+\multicolumn{4}{l}{\small\textit{Note: Missing values excluded (N = 91, 12.5\%). Percentages may not sum to 100 due to rounding.}} \\
+\end{tabular}
+\end{table}
+
+\subsubsection{Social Media Activity}
+
+Participants demonstrated high levels of Facebook/Instagram engagement (Table~\ref{tab:social_media}).
+The majority (40.5\%) reported accessing the platform every day of the past week,
+and 80.0\% reported using the platform at least five days per week.
+Daily usage duration was substantial: 14.9\% spent more than two hours on the platform in the past 24 hours,
+21.4\% spent one to two hours, and 37.1\% spent 31--60 minutes.
+Only 9.0\% reported spending less than 30 minutes.
+
+Beyond passive consumption, participants actively engaged with platform content.
+Most respondents interacted with content through likes, comments, or shares (N = 667, 94.1\%),
+and the majority also created their own posts (N = 527, 74.3\%).
+This pattern of active engagement suggests our sample comprises platform users well-integrated
+into the Facebook/Instagram social ecosystem, rather than peripheral users with limited platform involvement.
+These engagement patterns have important implications for the validity of design weights
+based on self-reported social media activity.
+
+Due to errors in the data pipeline caused by browser and device privacy policies,
+we were unable to differentiate activity between Facebook and Instagram users.
+The variables reported here therefore capture combined platform activity across both platforms.
+
+
+\begin{table}[ht]
+\centering
+\caption{Facebook/Instagram Activity (N = 709)}
+\label{tab:social_media}
+\tagpdfsetup{table/header-rows={1}}
+\begin{tabular}{llrr}
+\toprule
+\textbf{Variable} & \textbf{Category} & \textbf{N} & \textbf{\%} \\
+\midrule
+Days accessed in past 7 days & 1 day  & 12  & 1.7 \\
+                             & 2 days & 25  & 3.5 \\
+                             & 3 days & 37  & 5.2 \\
+                             & 4 days & 68  & 9.6 \\
+                             & 5 days & 138 & 19.5 \\
+                             & 6 days & 142 & 20.0 \\
+                             & 7 days & 287 & 40.5 \\
+\midrule
+Minutes used in past 24 hours & 0 minutes          & 7   & 1.0  \\
+                               & 1--10 minutes      & 57  & 8.0  \\
+                               & 11--30 minutes     & 123 & 17.4 \\
+                               & 31--60 minutes     & 263 & 37.1 \\
+                               & 61--120 minutes    & 152 & 21.4 \\
+                               & More than 120 minutes & 106 & 14.9 \\
+\bottomrule
+\multicolumn{4}{l}{\small\textit{Note: Missing values excluded (N = 1, 0.1\%). Percentages may not sum to 100 due to rounding.}} \\
+\end{tabular}
+\end{table}
+
+\subsection{Substance Use Patterns}
+
+\subsubsection{Street Drugs}
+
+Participants reported using a wide array of  substances across multiple categories 
+(Figure~\ref{fig:substances}). Cannabis was the most commonly used substance in the sample. 
+Daily or almost daily use was reported by 20.6\% (n=146), weekly use by 23.4\% (n=166), 
+and monthly use by 18.8\% (n=133).
+
+Among opioids, fentanyl showed higher daily use than heroin (7.5\%, n=53 versus 6.3\%, n=45). 
+Weekly use followed a similar pattern, with fentanyl at 20.3\% (n=144) and heroin at 16.5\% (n=117). 
+Monthly use was reported by 14.0\% (n=99) for fentanyl and 12.4\% (n=88) for heroin.
+
+Among stimulants, cocaine showed the highest daily use (8.9\%, n=63), followed by 
+methamphetamine (6.9\%, n=49). Weekly use was more prevalent for methamphetamine (21.4\%, n=152) 
+than cocaine (17.6\%, n=125). Monthly use was reported by 13.3\% (n=94) for cocaine 
+and 11.7\% (n=83) for methamphetamine.
+
+Among psychedelics and dissociatives, ketamine showed the highest daily use (6.1\%, n=43), 
+followed by MDMA (4.8\%, n=34), with remaining substances ranging from 3.1\% to 4.5\%. 
+Weekly use was highest for ketamine (12.4\%, n=88) and LSD (8.7\%, n=62), 
+with MDA, MDMA, psilocybin, mescaline, and PCP clustered between 7.2\% and 8.6\%. 
+Monthly use ranged from 4.9\% (n=35) for PCP to 9.2\% (n=65) for ketamine.
+
+Among central nervous system depressants, GHB showed higher daily use than xylazine (4.2\%, n=30 versus 3.2\%, n=23). 
+Weekly use was higher for xylazine (10.0\%, n=71) than GHB (7.9\%, n=56). 
+Monthly use was reported by 7.8\% (n=55) for xylazine and 5.9\% (n=42) for GHB.
+
+The breadth of substances used underscores the polysubstance use patterns common among our sample 
+and highlights the complexity of contemporary drug use beyond the opioid-stimulant binary 
+that defined our eligibility criteria.
+
+\subsubsection{Prescription Medications}
+
+Participants also reported using prescription medications in ways other than as prescribed 
+by a healthcare provider or without a prescription in the past 12 months 
+(Figure~\ref{fig:medications}). 
+Opioid pain medications were the most commonly reported, with 51.8\% (n=367) of the sample 
+reporting any non-prescribed use. Among these, weekly use was most prevalent (21.4\%, n=152), 
+followed by monthly use (19.7\%, n=140), daily or almost daily use (6.6\%, n=47), 
+and less than monthly use (3.9\%, n=28).
+
+Stimulant or ADHD medications were reported by 37.8\% (n=268) of the sample. 
+Weekly use was most common (15.1\%, n=107), followed by monthly use (13.1\%, n=93), 
+daily or almost daily use (5.5\%, n=39), and less than monthly use (4.1\%, n=29).
+
+Benzodiazepines or anxiety and sleep medications were reported by 28.2\% (n=200) of the sample. 
+Unlike other medication categories, daily or almost daily use was the most prevalent frequency 
+(8.5\%, n=60), followed by weekly use (12.6\%, n=89), monthly use (4.4\%, n=31), 
+and less than monthly use (2.8\%, n=20).
+
+Opioid treatment medications, such as methadone and buprenorphine, were reported by 
+22.0\% (n=156) of the sample. Weekly use was most common (8.5\%, n=60), followed by 
+monthly use (7.8\%, n=55), daily or almost daily use (4.1\%, n=29), and less than 
+monthly use (1.7\%, n=12).
+
+Across all medication categories, the relatively high prevalence of weekly use compared 
+to daily use suggests that non-prescribed medication use in our sample is largely intermittent 
+rather than chronic, with the notable exception of benzodiazepines where daily use was 
+the most commonly reported frequency.
+
+
+\subsubsection{Routes of Administration}
+
+Participants employed multiple routes of drug administration, with most reporting experience 
+across several methods (Table~\ref{tab:routes}). 
+Smoking or vaping was most common (67.1\%, n=476), followed by oral administration 
+(63.6\%, n=451), snorting or sniffing nasal powder (37.9\%, n=269), and injection (25.1\%, n=178). 
+Less common routes included nasal spray (13.0\%, n=92), sublingual administration (10.3\%, n=73), 
+rectal administration (4.9\%, n=35), and transdermal patches (2.8\%, n=20).
+
+The high prevalence of smoking is particularly relevant given that smoking has become the most 
+common route of administration associated with overdose death \parencite{tanz_routes_2024}, 
+and injection drug use is associated with elevated risks for infectious disease transmission 
+and other health complications.
+
+Nine participants (1.3\%) selected ``I have not used any substances'' despite meeting 
+eligibility criteria for lifetime opioid or stimulant use. 
+This apparent contradiction likely reflects the distinction between lifetime use, 
+which determined eligibility, and recent or current use, suggesting these individuals 
+had discontinued substance use prior to survey completion.
+
+\begin{table}[ht]
+\centering
+\caption{Routes of Drug Administration (N = 709, multiple responses allowed)}
+\label{tab:routes}
+\tagpdfsetup{table/header-rows={1}}
+\begin{tabular}{lrr}
+\toprule
+Route of Administration & N & Percent \\
+\midrule
+Smoking or vaping & 476 & 67.1 \\
+Oral (swallowing pills, tablets, or liquid) & 451 & 63.6 \\
+Snorting or sniffing (nasal powder) & 269 & 37.9 \\
+Injection (intravenous, intramuscular, or subcutaneous) & 178 & 25.1 \\
+Nasal spray & 92 & 13.0 \\
+Sublingual (dissolving under the tongue) & 73 & 10.3 \\
+Rectal (boofing, shelving) & 35 & 4.9 \\
+Transdermal (skin patches) & 20 & 2.8 \\
+I have not used any substances & 9 & 1.3 \\
+\bottomrule
+\multicolumn{3}{l}{\small\textit{Note: Percentages sum to more than 100 due to multiple responses.}} \\
+\end{tabular}
+\end{table}
+
+
+
+\subsection{Social Network Characteristics}
+
+We assessed participants' social networks by asking them to estimate the number of people 
+they know who use opioids or stimulants, distinguishing between trusted close contacts 
+(trust network) and broader acquaintances (acquaintance network). 
+Network size distributions differed markedly between these two relationship types 
+(Figure~\ref{fig:network_size}).
+
+For acquaintance networks, stimulant connections were more commonly reported than opioid 
+connections. The modal response for stimulants was 2 people (n=140), with the distribution 
+showing a gradual decline through the 3--10 range before tapering into a long right tail 
+extending to 30 contacts. Notably, 59 respondents (8.3\%) reported knowing no acquaintances 
+who use stimulants. Opioid acquaintance networks showed a flatter distribution, with the 
+modal response at 0 (n=105), followed by 2 (n=126) and 3 (n=98), and a right tail 
+extending to 35 contacts.
+
+Trust networks demonstrated a markedly different pattern. For opioids, the modal response 
+was 0 trusted contacts (n=162, 22.8\%), with the distribution declining steeply through 
+values of 1 (n=103) and 2 (n=109) before tapering off. For stimulants, the modal response 
+shifted to 1 trusted contact (n=150, 21.2\%), followed by 0 (n=110, 15.5\%) and 2 (n=104, 
+14.7\%). Both trust network distributions showed minimal right tails, with very few 
+respondents reporting more than 10 trusted contacts who use drugs.
+
+This divergence between acquaintance and trust networks reveals an important structural 
+feature: people who use drugs maintain broader networks of casual contacts who also use 
+drugs, but report substantially fewer close, trusted relationships with other drug users. 
+The concentration of trust networks at very low values (0--2 people) suggests potential 
+social isolation within trusted relationships, even when broader acquaintance networks are 
+more extensive. This pattern has critical implications for harm reduction dissemination 
+strategies, as trusted relationships may be necessary for certain intervention components 
+--- such as naloxone administration during overdose --- while acquaintance networks might 
+facilitate broader information spread.
+
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\linewidth, 
+        alt={Two histograms showing distribution of network size by drug type. Left panel shows acquaintance network with right-skewed distribution peaking at 1-2 people and a long tail beyond 20. Right panel shows trust network heavily concentrated at 0-2 people with minimal right tail. Separate series shown for opioids and stimulants.}
+    ]{figures/chap3/02_network_size_by_drug.png}
+    \caption[Network size by drug type]{Network Size by Drug Type. Distribution of the number of people respondents reported knowing who use opioids or stimulants, separated by network type (acquaintance vs. trust) and drug type. The acquaintance network shows a right-skewed distribution with modal responses of 1--2 people and a long tail extending beyond 20 individuals. The trust network demonstrates heavy concentration at very low values (0--2 people), indicating that participants report knowing substantially fewer trusted close contacts who use drugs compared to broader acquaintances.}
+    \label{fig:network_size}
+\end{figure}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\linewidth,
+        alt={Stacked horizontal bar chart showing frequency of prescription medication use across four categories: opioid pain medications, stimulants or ADHD medications, opioid treatment medications, and benzodiazepines or anxiety and sleep medications. Frequency categories are daily or almost daily, weekly, monthly, less than monthly, and never. Monthly use is the modal category across all medication types.}
+    ]{figures/chap3/08_medications_frequency.png}
+    \caption[Prescription medication use frequency]{Frequency of Prescription Medication Use Among Participants. Stacked bar chart showing frequency of use for four categories of prescription medications: opioid pain medications, stimulants or ADHD medications, opioid treatment medications, and benzodiazepines or anxiety/sleep medications. Monthly use is the modal category across all medication types, with relatively low rates of daily use.}
+    \label{fig:medications}
+\end{figure}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\linewidth,
+        alt={Stacked horizontal bar chart showing frequency of illicit substance use for 14 substances including fentanyl, cannabis, MDMA, cocaine, methamphetamine, heroin, and various psychedelics and dissociatives. Substances are ordered by total frequency of use. Fentanyl and cannabis show the highest prevalence. Frequency categories are daily or almost daily, weekly, monthly, less than monthly, and never.}
+    ]{figures/chap3/10_drugs_frequency.png}
+    \caption[Illicit substance use frequency]{Frequency of Illicit Substance Use Among Participants. Stacked bar chart showing frequency of use for 14 different substances including fentanyl, cannabis, MDMA, cocaine, methamphetamine, heroin, and various psychedelics and dissociatives. Substances are ordered by total frequency of use. Fentanyl and cannabis show the highest prevalence, with monthly use being the modal response category for most substances.}
+    \label{fig:substances}
+\end{figure}
+
+
+\section{Conclusion}
+
+This study demonstrates that social media advertisement recruitment
+can produce a large, demographically diverse sample of people who
+use drugs at competitive cost.
+We recruited 709 eligible participants in King County, Washington
+through Facebook and Instagram conversion campaigns at \$2.51 per
+eligible participant---a figure that falls well within the \$0.52
+to \$17.00 range reported in previous Facebook Ads recruitment
+studies \parencite{zindel_social_2023}.
+The resulting sample captured substantial racial and ethnic
+diversity, broad income distribution, and polysubstance use
+patterns that extend well beyond the opioid-stimulant binary
+defined by our eligibility criteria.
+Aggregated relational data collection proved feasible within this
+recruitment framework, revealing a meaningful structural divergence
+between trust networks concentrated at 0--2 contacts and
+acquaintance networks extending to 20 or more connections.
+These findings establish a methodological foundation for
+researchers seeking to study the social networks of stigmatized
+populations without requiring complete network enumeration or
+facility-based sampling.
+
+The recruitment campaign confirmed several best practices
+identified in the existing literature while also revealing
+challenges specific to this population.
+Conversion campaigns, which optimize for completed surveys rather
+than clicks, generated a steady flow of eligible participants
+across demographic ad sets.
+Neutral imagery emphasizing health research participation and
+monetary incentives attracted respondents across substance use
+categories, consistent with evidence that thematic neutrality
+yields more balanced samples
+\parencite{neundorf_how_2023}.
+Iterative refinements between the pilot and full-scale data
+collection improved recruitment efficiency: separating Facebook
+and Instagram into distinct campaigns allowed for more precise
+budget allocation across platforms, and relocating screening
+questions earlier in the survey flow reduced attrition among
+participants who did not meet eligibility criteria.
+These adjustments illustrate the importance of treating social
+media recruitment as an iterative process in which campaign
+parameters require ongoing calibration rather than a fixed
+protocol set in advance.
+
+The sample characteristics warrant careful interpretation.
+Our respondents skewed toward middle-aged adults, with the 25--44
+age range comprising nearly three-quarters of the sample despite
+a quota sampling strategy that aimed for balanced age
+representation.
+Respondents aged 55 and older accounted for only 4.8\% of the
+sample, reflecting both the demographic composition of active
+social media users and differential engagement with health
+research advertisements across age groups.
+The discrepancy between Meta's demographic targeting parameters
+and the actual sample composition underscores a recurring
+challenge in social media recruitment: the platform's ad delivery
+algorithm optimizes for engagement rather than demographic
+balance, and manual budget adjustments cannot fully compensate
+for this algorithmic tendency.
+Gender distribution similarly departed from population
+proportions, with men comprising 66.6\% of the sample---a pattern
+consistent with higher rates of non-medical drug use among men
+\parencite{substance_abuse_and_mental_health_services_administration_results_2023}
+but likely amplified by selection effects in recruitment.
+
+Racial and ethnic composition diverged from King County's
+population in instructive ways.
+Black or African American respondents constituted 20.6\% of our
+sample compared to approximately 7\% of King County residents
+\parencite{us_census_bureau_american_2024}, an overrepresentation
+that aligns with the disproportionate overdose burden affecting
+Black communities \parencite{spencer_drug_2023}.
+Whether this overrepresentation reflects the true composition of
+the PWUD population in King County, differential responsiveness
+to our recruitment materials, or algorithmic amplification remains
+an open question that post-stratification weighting alone cannot
+resolve.
+Educational attainment was relatively high, with 42.9\% holding a
+bachelor's degree, consistent with the broader tendency of online
+survey samples to overrepresent more educated respondents
+\parencite{blank_representativeness_2017}.
+
+Several additional limitations merit attention.
+The requirement of a Meta account and stable internet access
+excludes PWUD who lack digital connectivity---a group that may
+experience more severe marginalization and different network
+structures than our respondents.
+Social desirability bias remains a concern for self-reported drug
+use, even in anonymous online surveys
+\parencite{krumpal_determinants_2013}, and our inability to
+differentiate Facebook from Instagram users due to data pipeline
+errors prevented platform-specific analysis of recruitment
+performance and user activity.
+The high levels of social media engagement reported by our
+participants---80\% accessed the platform at least five days per
+week, and 94.1\% actively interacted with content---suggest that
+our sample overrepresents heavy platform users, a bias that
+design weights based on self-reported activity can only partially
+address.
+Finally, because our sample is drawn from a single county, the
+generalizability of these recruitment parameters to other
+geographic contexts with different social media penetration rates,
+drug use patterns, or demographic compositions remains untested.
+
+The substance use patterns observed in our sample provide
+preliminary evidence that social media recruitment can reach PWUD
+with diverse drug use profiles.
+The high prevalence of smoking or vaping as the most common route
+of administration (67.1\%) is consistent with national trends
+showing that smoking has surpassed injection as the primary route
+associated with overdose death
+\parencite{tanz_routes_2024}.
+The 25.1\% prevalence of injection drug use alongside widespread
+oral, nasal, and inhalation routes confirms that our sample
+captures the heterogeneity of contemporary drug use rather than
+only the most visible or severe forms.
+The relatively high rates of non-prescribed benzodiazepine use,
+where daily use was the most commonly reported frequency, and the
+prevalence of polysubstance use across opioid, stimulant, and
+psychedelic categories highlight the complexity of drug use
+patterns that harm reduction strategies must address.
+
+The network structure findings carry the most direct implications
+for future research.
+The sharp divergence between acquaintance and trust networks---
+where acquaintance ties extend broadly but trusted contacts
+cluster at 0--2 people---suggests that PWUD may occupy a
+distinctive network position characterized by extensive weak ties
+alongside constrained strong ties.
+This pattern has practical consequences for harm reduction
+dissemination: interventions that rely on trusted relationships,
+such as peer-administered naloxone, may reach only a small number
+of contacts per individual, while information-based strategies
+could leverage broader acquaintance networks for wider coverage.
+Future work will apply latent space models to these aggregated
+relational data to estimate network features such as degree and
+centrality \parencite{breza_consistently_2023}, enabling more
+precise characterization of which individuals occupy positions
+most conducive to effective dissemination.
+Combining these network estimates with participants' reported
+comfort levels in sharing harm reduction resources and willingness
+to administer naloxone will allow us to identify not only who is
+structurally positioned to disseminate resources but also who is
+willing to do so---a distinction that existing network-based
+intervention research has not adequately addressed.

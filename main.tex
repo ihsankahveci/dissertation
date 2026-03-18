@@ -1,0 +1,76 @@
+\DocumentMetadata{
+    tagging=on,
+    tagging-setup={math/setup=mathml-SE, paratagging=false},
+    pdfstandard=ua-2,
+    pdfversion=2.0,
+    lang=en-US}
+\documentclass [11pt, proquest]{uwthesis}[2014/11/13]
+\usepackage[backend=biber,style=authoryear,natbib=true]{biblatex}
+\addbibresource{uwthesis.bib} % or uwthesis.bib
+\AtBeginBibliography{\uwsinglespace} % keep UW single-spaced bibliography
+%\includeonly{intro}
+\includeonly{chap1} % compile only chap1.tex
+%\includeonly{chap2} % compile only chap2.tex
+%\includeonly{chap3} % compile only chap3.tex
+%\includeonly{conclusion} % compile only chap3.tex
+%\includeonly{appxa.tex}
+%\includeonly{chap2, appxb.tex}
+%\includeonly{chap3, appxc.tex}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+% \usepackage{amsmath}
+\usepackage{unicode-math}
+\usepackage{numprint}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+%\usepackage{wrapfig}
+\usepackage{tabularray}
+\usepackage{float}
+\usepackage{setspace}
+\usepackage{colortbl}
+\usepackage{pdflscape}
+\usepackage{threeparttable}
+\usepackage{threeparttablex}
+\usepackage[normalem]{ulem}
+\usepackage{makecell}
+\usepackage{xcolor}
+\usepackage{doi}
+\usepackage{subcaption}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=blue
+}
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%
+    \fancyhf{}%                    % clear everything
+    \fancyhead[R]{\thepage}%       % top-right page number only
+    \renewcommand{\headrulewidth}{0pt}%  no header rule
+}
+\begin{document}
+% preliminary pages
+\prelimpages
+\include{prelim}
+% text pages
+\textpages
+\include{intro}
+\include{chap1}
+\include{chap2}
+\include{chap3}
+\include{conclusion}
+% bibliography
+%
+\printbibliography[heading=bibintoc,title={Bibliography}]
+
+% appendices
+%
+\appendix
+\include{appxa}
+\include{appxb}
+\include{appxc}
+% \include{vita}
+\end{document}

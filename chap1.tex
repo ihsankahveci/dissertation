@@ -1,0 +1,338 @@
+\chapter{Evaluating Online Recruitment in COVID-19 Health Behavior Surveys: Propensity Adjustment for Algorithmic Social Media Sampling}
+
+% Chapter 1 Preamble
+% Place this after the chapter heading and before the main text
+
+\setcounter{section}{-1}
+\section{Preamble}
+%\begin{singlespace}
+
+\subsubsection{COVID-19 Health Behavior Survey}
+
+COVID-19 Health Behavior Survey (CHBS) was conducted between March 13 and August 12, 2020, in 8 countries (i.e., Belgium, France, Germany, Italy, the Netherlands, Spain, the United Kingdom, and the United States). The recruitment is done via targeted ads in the Facebook Ads Manager (FAM). Researchers created different advertising campaigns per country to prevent marketing algorithm from focusing on a specific user group and then stratified each campaign by sex, age, and region. They used six different images for every stratum to reach a wider audience. 
+
+The questionnaire included sociodemographic characteristics (e.g., age, sex), health indicators (e.g., underlying medical conditions), behaviors and attitudes related to COVID-19 (e.g., mask-wearing, threat perception), trust in organizations (e.g., government), and social contacts (e.g., the number of social interactions). Due to Facebook's advertising policies, CHBS didn't include any questions regarding a respondent's racial or religious identity. This paper only focused on the US sample (N = 29331), which was only available in English. We combined samples from all images, as researchers didn't use them for post-stratification weights. Therefore, post-stratification weights are calculated based on 32 strata in the US sample: 4 census regions (West, South, Midwest, Northeast), two genders (Male, Female), and four age groups (18-25, 26-45, 46-65, 65+).
+
+This analysis focuses on the US sample (N = 29,331), available only in English. We pooled responses across all advertisement images because the original study did not use image variation for post-stratification. Post-stratification weights were calculated for 32 strata defined by four census regions (West, South, Midwest, Northeast), two genders (male, female), and four age groups  (18--24, 25--44, 45--65, 65+).
+
+
+\subsubsection{Behavioral Change COVID-19 Survey}
+
+BCCS is a three-wave longitudinal survey fielded between September 2020 and June 2021. Recruitment occurred through the Ipsos KnowledgePanel, an online panel of approximately 60,000 households. Panel members are recruited via probability-based address sampling; Ipsos provides internet access and hardware to households lacking these resources.
+
+
+The questionnaire included sociodemographic variables, political and religious identity, trust in organizations, information sources (news consumption), COVID-19-related behaviors and attitudes, and social contacts. Sampling weights were calculated using iterative proportional fitting (raking) based on six age groups, sex, educational attainment, race, income, region, and metropolitan statistical area (MSA). Ipsos applies separate marginal distributions for rural and non-rural samples.
+
+
+For comparability, the analysis is focuses on only Wave 1 data (N = 1,421, response rate = 54\%), collected between August 31 and September 15, 2020.
+
+
+\subsection{Variables of Interest}
+
+\subsubsection{Demographic Characteristics}
+
+We harmonized demographic questions across surveys to enable direct comparison. The questions on household size, gender, and region were identical in both surveys. For age, CHBS collected responses as continuous values, which we discretized into 10-year age groups to match BCCS categories. For educational attainment we collapsed detailed subcategories from both surveys into six comparable groups (less than high school, high school or GED, some college with no degree, associate degree, bachelor's degree, and graduate or professional degree). Appendix Table~\ref{table:education_matching} details the complete mapping of original categories to harmonized labels.
+
+Employment status could not be reliably matched across surveys. CHBS asked only about work status in the previous seven days, while BCCS included multiple questions capturing pandemic-related employment volatility (working hours, reduced pay, job loss). The discrepancy would require multiple untestable assumptions to reconcile. Additionally, Facebook's platform policies prohibited CHBS from collecting data on race, ethnicity, and religious affiliation. Further, income is only captured in BCCS. Consequently, our demographic comparisons include age, sex, region, household size, and educational attainment.
+
+\subsubsection{Mask-Wearing}
+
+Both surveys measured mask-wearing behavior, though with different question formats. CHBS asked, ``Which of the following actions, if any, have you already taken to protect yourself from the coronavirus?'' with ``worn a face mask'' as one option (Yes: n = 16,430; No: n = 12,464). BCCS asked, ``In the last week, how often did you wear a mask indoors in public places?'' with five frequency options: always (n = 1,007), most of the times (n = 179), sometimes (n = 71), rarely (n = 36), and never (n = 43).
+
+Following \citet{sutton_adherence_2022}, we recoded both questions into binary outcomes. Given the distribution of BCCS responses and the more general wording of the CHBS question, we coded rarely and never as No and all other responses as Yes. We modeled mask-wearing using matched demographic predictors: age, sex, region, educational attainment, and household size.
+
+\subsubsection{Chronic Health Conditions}
+
+Both surveys included questions about underlying health conditions that increase vulnerability to severe illness. CHBS asked, ``Do you suffer from any chronic diseases (e.g., diabetes, cardiovascular or respiratory diseases, cancer, etc.)?'' with four response options: Yes, No, Don't know, and Prefer not to answer. BCCS asked, ``Do you have a health condition that puts you at greater risk from COVID-19 complications (e.g., high blood pressure, diabetes, compromised immune system, obesity)?'' with three options: Yes, No, and I don't know.
+
+For comparability, we recoded both variables into a binary measure where Yes remained Yes, No remained No, and all other responses (Don't know, Prefer not to answer, I don't know) were coded as missing (NA). This approach focuses analysis on respondents who could definitively report their health status.
+
+\subsection{Bootstrap Survey Weights}
+
+We used bootstrap resampling to calculate confidence intervals rather than relying on the delta method with distributional assumptions. This approach is particularly appropriate for complex survey weights where the sampling distribution of weighted estimates may be difficult to characterize analytically \citep{rust_variance_1996, mashreghi_survey_2016}. For each survey, we generated 10,000 bootstrap resamples and recalculated sampling weights for each resample according to the original weighting strategy.
+
+For CHBS, we calculated post-stratification weights for each resample using the same strata variables: age, sex, and census region. We made two adjustments to the original study for better comparability. First, we used more detailed age groups (18--24, 25--34, 35--44, 45--54, 55--64, 65--74, 75+) rather than the broader categories in the original design. Second, we derived population marginals from the US Census American Community Survey (ACS) 2020 5-year estimates. The original study used ACS 2018 1-year estimates because ACS 2020 5-year estimates were not yet published and the reliability of 1-year estimates after 2018 was questionable \parencite{rothbaum_addressing_2021}.
+
+For BCCS, Ipsos provided population marginals for their KnowledgePanel \citep{ipsos_knowledgepanel_nodate}, stratified by rural and non-rural samples. We applied iterative proportional fitting (raking) to each resample using the \texttt{survey} package \citep{lumley_complex_2010}. The raking variables include 10-year age groups, sex, educational attainment, race, income, region, and metropolitan statistical area. The raking algorithm adjusts weights to match known population marginals on these dimensions simultaneously. For each bootstrap resample $b$, we calculated raking weights $w_i^{(b)}$ that minimize:
+
+
+\begin{equation}
+\sum_{i=1}^{n} w_i^{(b)} \log\left(\frac{w_i^{(b)}}{d_i}\right)
+\end{equation}
+
+subject to the constraints that weighted sample totals match population marginals for each demographic variable $k$:
+
+\begin{equation}
+\sum_{i \in C_k} w_i^{(b)} = N_k
+\end{equation}
+
+where $d_i$ represents design weights (equal to 1 for BCCS), $C_k$ denotes the set of respondents in category $k$, and $N_k$ is the known population total for that category. The raking variables include 10-year age groups, sex, educational attainment, race, income, region, and metropolitan statistical area.
+
+All weights were normalized to sum to 1 for easier comparison across surveys. We calculated weighted sample statistics for each resample, yielding a distribution of point estimates for all comparison variables. We report 95\% confidence bounds using the percentile method.
+
+\subsection{Propensity Adjustment Based on a Reference Survey}
+
+Propensity score methods balance observed characteristics between treatment and comparison groups by reweighting observations based on their estimated probability of treatment assignment \citep{rosenbaum_central_1983}. When applied to survey research, these methods can reduce selection bias in volunteer nonprobability samples by using a high-quality probability sample as a reference \citep{lee_propensity_2006}. The approach involves pooling both samples, modeling the probability of membership in the nonprobability sample, and reweighting nonprobability observations by the inverse of their estimated selection probability \citep{valliant_estimating_2011}. This technique has successfully adjusted bias in various online volunteer surveys, including opt-in web panels and targeted recruitment efforts \citep{hill_wikipedia_2013, dutwin_telephone_2021}. To our knowledge, this is the first application of propensity adjustment to samples recruited through Facebook Ads Manager.
+
+This approach offers advantages over traditional calibration methods: propensity models can capture complex nonlinear relationships and interactions among covariates that may jointly predict selection into the nonprobability sample \citep{elliott_inference_2017}. A critical requirement for valid propensity adjustment is that the reference survey itself must be properly weighted to account for its own nonresponse and coverage errors \citep{valliant_estimating_2011}. The propensity model estimates how the nonprobability sample differs from the reference survey as observed; any biases remaining in the reference survey will propagate to the adjusted nonprobability sample. Therefore, we use the fully weighted BCCS data---which has already been adjusted for nonresponse through raking---as our reference standard. We incorporated survey weights when fitting the propensity model following \citet{dong_using_2020}, an approach shown to protect against model misspecification \citep{ridgeway_propensity_2015}.
+
+The key assumption is that selection into the online sample can be fully explained by observed covariates. This ``selection on observables'' assumption faces two challenges in our context. First, the available covariates are limited to variables measured in both surveys---we cannot adjust for potentially important predictors like digital literacy, survey-taking propensity, or social media usage patterns. Second, Facebook's proprietary targeting algorithm may select respondents based on behavioral patterns, engagement metrics, or network characteristics that remain unobservable to researchers. Despite these limitations, propensity adjustment can substantially reduce bias when a relatively small set of variables is sufficient to correct the distribution of other variables \citep{schonlau_selection_2009}.
+
+We combined both survey samples, retaining only matched variables: age, sex, region, household size, and educational attainment (see Table~\ref{table:education_matching} for education categories). Following \citet{lee_estimation_2009}, we implemented a two-step weighting procedure that combines propensity score adjustment with calibration to population marginals. First, we scaled BCCS raking weights to represent the total US adult population (253 million, derived from ACS 2020 5-year estimates) while setting CHBS weights to 1. This scaling ensures the propensity model estimates selection probabilities relative to the full target population rather than the reference survey sample.
+
+In the first step, we fit a weighted logistic regression model to estimate the probability that an individual in the combined sample belongs to CHBS:
+
+\begin{equation}
+\text{logit}[P(i \in \text{CHBS})] = \mathbf{X}_i^T \boldsymbol{\beta}
+\end{equation}
+
+where $\mathbf{X}_i$ is a vector of covariates for individual $i$ and $\boldsymbol{\beta}$ is the corresponding coefficient vector. The covariate vector includes age (10-year groups: 18--24, 25--34, ..., 75+), sex (binary), household size (five categories: 1-person through 5-or-more), education (six levels), and region (four census divisions). We estimated the model using the \texttt{WeightIt} package \citep{weightIt}. The inverse of predicted probabilities $\hat{P}(i \in \text{CHBS})$ for CHBS respondents provides initial propensity weights $w_{0j}^{PSA}$.
+
+In the second step, we applied calibration weighting to ensure the propensity-adjusted weights match known population totals. Let $\mathbf{z}_j$ denote a vector of auxiliary variables for respondent $j$ in CHBS, and let $\mathbf{t}_z$ represent the corresponding population totals (or reference survey estimates). The calibration procedure finds final weights $\tilde{w}_j$ that minimize distance from the initial propensity weights $w_{0j}^{PSA}$ while satisfying the constraint:
+
+\begin{equation}
+\sum_{j \in \text{CHBS}} \tilde{w}_j \mathbf{z}_j = \mathbf{t}_z
+\end{equation}
+
+We used generalized regression estimation (GREG) to perform this calibration, matching the propensity-adjusted sample to ACS 2020 population totals for age, sex, region, household size, and educational attainment. This two-step approach combines the flexibility of propensity modeling with the precision of calibration to known marginals. All final weights were normalized to sum to 1 for comparison purposes. We selected logistic regression over alternative specifications (probit models, covariate balancing propensity scores) based on covariate balance diagnostics and parsimony. We assessed balance using standardized mean differences (SMDs) and Kolmogorov-Smirnov (KS) statistics before and after weighting, and verified common support by examining the overlap of propensity score distributions across the two samples (Figure~\ref{fig:common_support}). After propensity adjustment, all SMDs for main covariates fell below 0.05 and KS statistics confirmed distributional balance across most covariates, meeting recommended thresholds for adequate balance (Figures~\ref{fig:balance_smd} and~\ref{fig:balance_ks}). These diagnostics suggest that the weighted CHBS estimates are well-calibrated to the BCCS benchmark population with respect to the observed demographic covariates included in the propensity model. However, differences in survey estimates may still reflect imbalance on unobserved characteristics --- such as health behaviors, risk perception, or media exposure --- that are unevenly distributed across the two sampling frames and not captured by the weighting procedure.
+
+\section{Results}
+
+\subsection{Comparison of Demographic Characteristics}
+
+Table~\ref{tab:c1_demographics} presents bootstrap estimates from both surveys against ACS 2020 5-year estimates for all demographic variables. We compare three sets of estimates: BCCS with raking weights, CHBS with post-stratification weights (as published), and CHBS with propensity-adjusted and calibrated weights.
+
+When comparing BCCS and CHBS with post-stratification weights, BCCS produces estimates closer to ACS benchmarks across most variables. In CHBS, weighted estimates for sex and region match ACS values exactly, as expected from post-stratification on these variables. Age estimates present a different pattern. The original CHBS study used broader age categories (18--24, 25--44, 45--64, 65+) for both Facebook Ads targeting and post-stratification weights, and estimates at this level of aggregation match ACS values. However, when we disaggregated into seven 10-year categories, CHBS estimates diverge from ACS benchmarks. For variables not included in post-stratification, the differences are more pronounced. Both surveys underestimate single-person households and overestimate two-person households, though differences for larger household sizes are not statistically distinguishable from ACS estimates. The CHBS sample shows substantial bias in educational attainment, overestimating the proportion with bachelor's degrees and graduate or professional degrees. BCCS estimates fall closer to ACS benchmarks for all education categories except graduate degrees. For age, CHBS overestimates the youngest category (18--24) and underestimates the oldest (75+), performing worse than BCCS in most 10-year age groups. Within the broader strata, an asymmetric pattern emerges: in the 25--44 and 45--64 groups, CHBS underestimates younger ages and overestimates older ages, while the reverse occurs in the 65-plus group.
+
+
+We initially attempted propensity score adjustment without calibration,
+following the approach of incorporating all five demographic covariates into
+the propensity model (see Table~\ref{tab:weights_comparison}. This method produced severely distorted estimates. The
+25–34 age group dropped from 17.2\% to 6.6\% (ACS: 18.0\%), while the 55–
+64 group increased from 17.5\% to 28.8\% (ACS: 16.6\%) and the 65–74 group
+from 13.3\% to 28.7\% (ACS: 12.1\%). All four census regions deviated signif-
+icantly from ACS benchmarks, and sex estimates worsened (59.4\% female
+vs 51.3\% in ACS, compared to 56.3\% with post-stratification). Educational
+attainment showed minimal improvement. Propensity adjustment combined with calibration improves CHBS estimates across most demographic variables. For age, 95\% confidence intervals include ACS estimates in all categories except 18--24 and 55--64, and the asymmetric pattern within broader age groups is no longer present. Educational attainment estimates improve in magnitude, though estimates for high school graduates and those with some college remain statistically different from ACS values. For associate and graduate degree categories, confidence intervals narrow and point estimates move closer to ACS benchmarks. Household size estimates for two-or-more person households improve substantially, with ACS estimates now falling within 95\% confidence intervals; single-person households remain underestimated, though the difference decreases. The propensity adjustment introduces a trade-off: estimates for sex and region, which post-stratification forced to match ACS exactly, now show greater variance. However, confidence intervals for these variables still contain ACS estimates.
+
+These improvements in demographic representativeness through propensity adjustment combined with calibration suggest that this two-step approach successfully addresses the selection biases introduced by social media recruitment. The following sections examine whether these improvements translate to more accurate estimates of public health measures.
+
+
+\begin{table}[!t]
+\caption{Comparison of Demographic Characteristics Across Surveys}
+\label{tab:c1_demographics}
+\fontsize{10.0pt}{10.0pt}\selectfont
+\tagpdfsetup{table/header-rows={1}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc}
+\toprule
+ & BCCS & CHBS & ACS 2020 \\ 
+ & (Probability) & (Algorithmic) & (Benchmark) \\ 
+\midrule\addlinespace[2.5pt]
+\multicolumn{4}{l}{\textbf{Age}} \\[2.5pt] 
+\midrule\addlinespace[2.5pt]
+18-24 & 8.4\% (6.9\% - 10.1\%)$^{\dagger}$ & 10.3\% (9.4\% - 11.2\%)$^{\dagger}$ & 12.0\% \\ 
+25-34 & 18.7\% (16.7\% - 20.9\%) & 17.2\% (16.1\% - 18.2\%) & 18.0\% \\ 
+35-44 & 17.8\% (16.2\% - 19.3\%) & 16.1\% (15.4\% - 16.9\%) & 16.3\% \\ 
+45-54 & 14.4\% (13.1\% - 15.8\%) & 16.7\% (15.9\% - 17.4\%) & 16.4\% \\ 
+55-64 & 19.7\% (17.7\% - 21.6\%)$^{\dagger}$ & 17.5\% (17.0\% - 18.0\%) & 16.6\% \\ 
+65-74 & 14.4\% (12.9\% - 16.0\%) & 13.3\% (12.9\% - 13.6\%) & 12.1\% \\ 
+75+ & 6.6\% (5.4\% - 7.9\%) & 9.0\% (8.6\% - 9.5\%) & 8.6\% \\ 
+\midrule\addlinespace[2.5pt]
+\multicolumn{4}{l}{\textbf{Education}} \\[2.5pt] 
+\midrule\addlinespace[2.5pt]
+Less than HS & 8.9\% (7.8\% - 9.8\%)$^{\dagger}$ & 1.6\% (1.3\% - 2.0\%)$^{\dagger}$ & 11.6\% \\ 
+High school or GED & 28.2\% (27.1\% - 29.2\%) & 11.9\% (10.9\% - 13.0\%)$^{\dagger}$ & 27.3\% \\ 
+Some college & 27.8\% (26.8\% - 28.7\%) & 39.2\% (37.6\% - 40.7\%)$^{\dagger}$ & 30.7\% \\ 
+Bachelor's degree & 20.6\% (19.0\% - 22.4\%) & 27.3\% (25.9\% - 28.7\%)$^{\dagger}$ & 19.1\% \\ 
+Graduate degree & 14.6\% (12.7\% - 16.2\%)$^{\dagger}$ & 20.0\% (18.8\% - 21.3\%)$^{\dagger}$ & 11.3\% \\ 
+\midrule\addlinespace[2.5pt]
+\multicolumn{4}{l}{\textbf{Household Size}} \\[2.5pt] 
+\midrule\addlinespace[2.5pt]
+1-person households & 21.3\% (18.9\% - 23.6\%)$^{\dagger}$ & 16.6\% (15.5\% - 17.9\%)$^{\dagger}$ & 28.0\% \\ 
+2-person households & 37.1\% (34.4\% - 39.7\%) & 40.5\% (39.1\% - 41.9\%)$^{\dagger}$ & 33.9\% \\ 
+3-person households & 16.9\% (14.7\% - 18.9\%) & 18.3\% (16.9\% - 19.6\%) & 15.5\% \\ 
+4-person households & 14.1\% (12.0\% - 16.2\%) & 13.9\% (12.7\% - 15.0\%) & 12.9\% \\ 
+5-or-more households & 10.7\% (8.8\% - 12.6\%) & 10.6\% (9.6\% - 11.8\%) & 9.7\% \\ 
+\midrule\addlinespace[2.5pt]
+\multicolumn{4}{l}{\textbf{Sex}} \\[2.5pt] 
+\midrule\addlinespace[2.5pt]
+Male & 48.2\% (47.3\% - 49.4\%) & 43.7\% (42.6\% - 44.8\%)$^{\dagger}$ & 48.7\% \\ 
+Female & 51.8\% (50.6\% - 52.7\%) & 56.3\% (55.2\% - 57.4\%)$^{\dagger}$ & 51.3\% \\ 
+\bottomrule
+\end{tabular*}
+\begin{tablenotes}
+\small
+\item \textit{Note:} Weighted percentages with 95\% bootstrap confidence intervals in parentheses.
+\item BCCS: raking weights; CHBS: post-stratification weights. ACS: population benchmark.
+\item $^{\dagger}$ 95\% confidence interval does not contain ACS benchmark estimate. 
+\end{tablenotes}
+\end{table}
+
+
+
+\begin{table}[!t]
+\caption{Comparison of Demographic Characteristics Across  Weighting Methods}
+\label{tab:weights_comparison}
+\fontsize{9.5pt}{9.5pt}\selectfont
+\tagpdfsetup{table/header-rows={1}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc}
+\toprule
+ & BCCS & CHBS & CHBS & ACS 2020 \\ 
+ & (Probability) & (Post-strat) & (PS+Cal) & (Benchmark) \\ 
+\midrule\addlinespace[2.5pt]
+\multicolumn{5}{l}{\textbf{Age}} \\[2.5pt] 
+\midrule\addlinespace[2.5pt]
+18-24 & 8.4 (6.9-10.1)$^{\dagger}$ & 10.3 (9.4-11.2)$^{\dagger}$ & 12.0 (10.7-13.3) & 12.0 \\ 
+25-34 & 18.7 (16.7-20.9) & 17.2 (16.1-18.2) & 18.0 (16.3-19.7) & 18.0 \\ 
+35-44 & 17.8 (16.2-19.3) & 16.1 (15.4-16.9) & 16.3 (15.1-17.6) & 16.3 \\ 
+45-54 & 14.4 (13.1-15.8) & 16.7 (15.9-17.4) & 16.4 (14.9-17.9) & 16.4 \\ 
+55-64 & 19.7 (17.7-21.6)$^{\dagger}$ & 17.5 (17.0-18.0) & 16.6 (15.7-17.6) & 16.6 \\ 
+65-74 & 14.4 (12.9-16.0) & 13.3 (12.9-13.6) & 12.1 (11.3-12.8) & 12.1 \\ 
+75+ & 6.6 (5.4-7.9) & 9.0 (8.6-9.5) & 8.6 (7.8-9.4) & 8.6 \\ 
+\midrule\addlinespace[2.5pt]
+\multicolumn{5}{l}{\textbf{Education}} \\[2.5pt] 
+\midrule\addlinespace[2.5pt]
+Less than HS & 8.9 (7.8-9.8)$^{\dagger}$ & 1.6 (1.3-2.0)$^{\dagger}$ & 11.6 (9.6-13.6) & 11.6 \\ 
+High school or GED & 28.2 (27.1-29.2) & 11.9 (10.9-13.0)$^{\dagger}$ & 27.3 (25.6-29.1) & 27.3 \\ 
+Some college & 27.8 (26.8-28.7) & 39.2 (37.6-40.7)$^{\dagger}$ & 30.7 (29.4-32.1)$^{\dagger}$ & 30.7 \\ 
+Bachelor's degree & 20.6 (19.0-22.4) & 27.3 (25.9-28.7)$^{\dagger}$ & 19.1 (18.1-20.1) & 19.1 \\ 
+Graduate degree & 14.6 (12.7-16.2)$^{\dagger}$ & 20.0 (18.8-21.3)$^{\dagger}$ & 11.3 (10.6-12.0) & 11.3 \\ 
+\midrule\addlinespace[2.5pt]
+\multicolumn{5}{l}{\textbf{Household Size}} \\[2.5pt] 
+\midrule\addlinespace[2.5pt]
+1-person & 21.3 (18.9-23.6)$^{\dagger}$ & 16.6 (15.5-17.9)$^{\dagger}$ & 28.0 (26.2-29.8) & 28.0 \\ 
+2-person & 37.1 (34.4-39.7) & 40.5 (39.1-41.9)$^{\dagger}$ & 33.9 (32.4-35.5) & 33.9 \\ 
+3-person & 16.9 (14.7-18.9) & 18.3 (16.9-19.6) & 15.5 (14.3-16.8) & 15.5 \\ 
+4-person & 14.1 (12.0-16.2) & 13.9 (12.7-15.0) & 12.9 (11.8-13.9) & 12.9 \\ 
+5-or-more & 10.7 (8.8-12.6) & 10.6 (9.6-11.8) & 9.7 (8.7-10.7) & 9.7 \\ 
+\midrule\addlinespace[2.5pt]
+\multicolumn{5}{l}{\textbf{Gender}} \\[2.5pt] 
+\midrule\addlinespace[2.5pt]
+Male & 48.2 (47.3-49.4) & 43.7 (42.6-44.8)$^{\dagger}$ & 48.7 (46.9-50.5) & 48.7 \\ 
+Female & 51.8 (50.6-52.7) & 56.3 (55.2-57.4)$^{\dagger}$ & 51.3 (49.5-53.1) & 51.3 \\ 
+\bottomrule
+\end{tabular*}
+\begin{tablenotes}
+\small
+\item Weighted percentages with 95\% bootstrap confidence intervals in parentheses.
+\item BCCS: raking weights; CHBS Post-strat: post-stratification; CHBS PS+Cal: propensity score adjustment combined with calibration to ACS totals.
+\item $^{\dagger}$ 95\% confidence interval does not contain ACS benchmark estimate. 
+\end{tablenotes}
+\end{table}
+
+
+\subsection{Adherence to Mask-Wearing}
+
+Unlike demographic characteristics, no gold standard dataset exists for mask-wearing prevalence in the U.S. population during the COVID-19 pandemic. However, several probability-based surveys collected similar measures during overlapping time periods. The COVID Impact Survey (NORC, April--June 2020) reported 83\% adherence \citep{liu_individual_2022}, and the Understanding America Survey (USC, biweekly panel starting March 2020) found 80--90\% adherence by late April through early July, exceeding 90\% from mid-July onward \citep{fischer_mask_2021}. The Institute for Health Metrics and Evaluation (IHME) COVID-19 Projections database reports 74\% adherence in December 2020, increasing to 76\% by January 2021 \citep{institute_for_health_metrics_and_evaluation_ihme_covid-19_2022, salomon_us_2021}. These estimates provide useful benchmarks for evaluating CHBS and BCCS.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\linewidth,
+        alt={Line chart titled "Mask Wearing - ARIMA (0, 1, 1)" showing daily mask-wearing rates from May to August 2020 ranging between 0.7 and 0.9, with high volatility. A horizontal red dashed line near 0.95 indicates the BCCS Ipsos benchmark estimate. A blue shaded forecast region for September 2020 shows an ARIMA(0,1,1) prediction with wide confidence intervals spanning roughly 0.6 to 0.9. Source labeled as CHBS Facebook.}
+    ]{figures/chap1/mask_wearing_ts.png}
+    \caption[Mask-wearing adherence over time: CHBS vs.\ BCCS]{Mask-Wearing Adherence Over Time: CHBS vs.\ BCCS. Black line shows daily mask-wearing rates in CHBS (Facebook) from May--September 2020. Horizontal dashed line indicates BCCS estimate (94.6\%) from August--September 2020. Blue shaded region shows ARIMA(0,1,1) forecast with 95\% confidence intervals.}
+    \label{fig:mask_temporal}
+\end{figure}
+
+
+Figure~\ref{fig:mask_temporal} shows the trajectory of mask-wearing estimates in CHBS over the data collection period (March--August 2020). Estimates start low in March, increase rapidly to 74\% by May, and remain in the 70--74\% range through August. This pattern aligns with the rapid increase observed in other studies during the same period, though CHBS point estimates fall below probability-based survey benchmarks for comparable time periods. Table~\ref{tab:outcomes_sidebyside} displays the adherence to mask-wearing estimates across all weighting methods.
+
+BCCS Wave 1, collected in late August--mid September 2020, estimates mask-wearing adherence at 94.6\% (95\% CI: 93.4\%, 95.7\%). This aligns with UAS estimates exceeding 90\% during the same period. CHBS estimates for the end of the data collection period (August 2020) are substantially lower: 77.0\% (95\% CI: 75.7\%, 78.3\%) with post-stratification weights, 78.5\% (95\% CI: 77.6\%, 79.5\%) with propensity-only adjustment, and 73.9\% (95\% CI: 72.0\%, 75.8\%) with propensity-adjusted and calibrated weights. Unlike the demographic comparisons, where propensity adjustment with calibration moved CHBS estimates closer to benchmarks, all three CHBS weighting approaches produce estimates that fall substantially below BCCS and other probability-based surveys for comparable time periods. Notably, propensity adjustment without calibration performs slightly better than PS+Cal for this outcome (78.5\% vs 73.9\%), though both remain far from BCCS estimates, suggesting that demographic corrections cannot overcome the temporal and methodological differences between surveys.
+
+\begin{table}[htbp]
+\centering
+\caption{Public Health Outcomes by Weighting Method}
+\label{tab:outcomes_sidebyside}
+\small
+\tagpdfsetup{table/header-rows={1}}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Weighting Method & Mask-Wearing & Chronic Conditions \\
+\midrule
+\textbf{BCCS (Probability)} & & \\
+\quad Estimate & 94.6\% & 42.0\% \\
+\quad 95\% CI & [93.4, 95.7] & [39.4, 44.6] \\
+\addlinespace
+\textbf{CHBS (Propensity)} & & \\
+\quad Estimate & 78.5\%$^{\dagger}$ & 36.0\%$^{\dagger}$ \\
+\quad 95\% CI & [77.6, 79.5] & [34.9, 37.1] \\
+\quad Difference & $-16.1$ pp & $-5.9$ pp \\
+\addlinespace
+\textbf{CHBS (PS + Raking)} & & \\
+\quad Estimate & 73.9\%$^{\dagger}$ & 39.1\% \\
+\quad 95\% CI & [72.0, 75.8] & [37.1, 41.2] \\
+\quad Difference & $-20.7$ pp & $-2.8$ pp \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\footnotesize
+\item $^{\dagger}$ 95\% confidence interval does not overlap with BCCS.
+\item BCCS: Address-based probability sampling (N=1,421).
+\item CHBS Propensity: Propensity score adjustment using BCCS as reference.
+\item CHBS PS+Raking: Propensity scores with calibration to ACS 2020 totals.
+\item Differences computed as (CHBS estimate) $-$ (BCCS estimate); pp = percentage points.
+\item Mask-wearing: BCCS collected Aug--Sept 2020; CHBS Mar--Aug 2020.
+\end{tablenotes}
+\end{table}
+
+\subsection{Chronic Health Conditions}
+
+Chronic health conditions represent a time-invariant measure, as underlying health status does not change rapidly over a survey collection period. While no gold standard exists for this measure during the pandemic, the CDC Behavioral Risk Factor Surveillance System (BRFSS) provides useful benchmarks. Studies using BRFSS data estimated that 43--45\% of U.S. adults had chronic conditions placing them at higher risk for COVID-19 complications \citep{adams_population-based_2020, raifman_disparities_2020}. Note that CDC and WHO definitions of high-risk conditions evolved throughout the pandemic, making direct comparisons across studies challenging. We focus on studies with comparable survey measures rather than establishing true population prevalence.
+
+Table~\ref{tab:outcomes_sidebyside} presents, BCCS estimates chronic health condition prevalence at 42.3\% (95\% CI: [39.4\%, 44.6\%]). CHBS with post-stratification weights estimates 49.6\% (95\% CI: [51\%, 48\%]), overestimating by approximately 7 percentage points relative to BCCS. With propensity-adjusted and calibrated weights, the CHBS estimate becomes 0.391\% (95\% CI: [0.371\%,  0.412\%]), reducing the difference to approximately 1 percentage point. The propensity-adjusted estimate also falls right below the 43--45\% range reported in BRFSS-based studies, whereas the post-stratification estimate falls well above this benchmark. Unlike the mask-wearing comparison, where propensity adjustment moved CHBS estimates further from benchmarks, propensity adjustment here substantially improves alignment with both BCCS and external estimates.
+
+
+\section{Discussion}
+
+This study compared two COVID-19 surveys with contrasting recruitment strategies: CHBS, which recruited approximately 30,000 respondents via Facebook Ads Manager, and BCCS, a nationally representative survey of 1,421 respondents recruited through address-based probability sampling. We evaluated three weighting approaches—post-stratification (as implemented in the original CHBS study), propensity adjustment, and propensity adjustment combined with calibration—and assessed their effectiveness in improving sample representativeness for demographic characteristics and public health measures.
+
+Our findings reveal a nuanced picture of when and how propensity adjustment improves estimates from social media-recruited samples. For demographic characteristics, propensity adjustment combined with calibration substantially improved CHBS alignment with ACS benchmarks. The asymmetric age pattern observed under post-stratification—where CHBS underestimated younger ages and overestimated older ages within the 25–44 and 45–64 strata, with the reverse in the 65-plus group—disappeared after propensity adjustment. Educational attainment estimates, which showed substantial bias toward higher education under post-stratification, moved closer to ACS values. Household size estimates similarly improved, with confidence intervals for two-or-more person households now containing ACS benchmarks. These improvements came with a trade-off: estimates for sex and region, which post-stratification forced to match ACS exactly, showed greater variance under propensity adjustment, though confidence intervals still contained population values.
+
+The asymmetric age pattern within broader strata provides insight into how Facebook Ads Manager operates. FAM allows researchers to target broad age categories (18–24, 25–44, 45–64, 65+) and appears to achieve balance at this level of aggregation. However, within each broad category, the algorithm does not randomly sample users. The systematic pattern we observed—underestimating younger ages and overestimating older ages within most strata—suggests that the algorithm's optimization process introduces predictable biases even when overall quotas are met. This finding underscores that achieving demographic balance on targeting variables does not guarantee representativeness within those categories.
+
+The most striking finding concerns the differential effectiveness of propensity adjustment for time-variant versus time-invariant measures. For chronic health conditions, a time-invariant measure, propensity adjustment reduced the gap between CHBS and BCCS from approximately 7 percentage points to 1 percentage point, bringing the estimate within the range reported by BRFSS-based studies. For mask-wearing adherence, a time-variant measure, propensity adjustment moved CHBS estimates further from benchmarks—from 74\% to 69\%, compared to BCCS at 88\% and probability-based surveys reporting over 90\% for the same period.
+
+One possible explanation for this divergence lies in the nature of selection bias in social media samples. Health behaviors that are dynamic and susceptible to change through information, education, or social influence may be more strongly correlated with factors that also predict social media use and survey participation. Individuals who use Facebook and opt into surveys may hold systematically different beliefs or engage in different behaviors compared to the general population, and these differences may be particularly pronounced for rapidly evolving behaviors like mask-wearing during a pandemic. Time-invariant measures like chronic health conditions, by contrast, are less likely to correlate with social media use patterns or propensity to participate in online surveys. The underlying health status of Facebook users may not differ systematically from non-users in ways that affect prevalence estimates, making propensity adjustment more effective for these measures.
+
+This interpretation aligns with the Big Data Paradox described by \citet{bradley_unrepresentative_2021}. Large samples from non-probability sources can produce highly precise but biased estimates, and the bias does not diminish with sample size. Our findings extend this framework by suggesting that the magnitude of bias varies by outcome type. When the outcome of interest correlates with selection mechanisms—as may be the case for health behaviors that track with information exposure and social networks—even sophisticated weighting adjustments may fail to fully correct for selection bias. When the outcome is orthogonal to selection mechanisms, propensity adjustment can substantially improve estimates.
+
+Our comparison of CHBS mask-wearing estimates to external benchmarks requires careful interpretation. While probability-based surveys like UAS and the COVID Impact Survey reported 80–90\% mask-wearing adherence by mid-2020, the IHME estimates derived from the COVID-19 Trends and Impact Survey (CTIS) reported lower values (74–76\% in late 2020). However, CTIS also recruits respondents through Facebook, albeit through random selection rather than advertising-based recruitment \citep{salomon_us_2021}. As \citet{bradley_unrepresentative_2021} demonstrated, Facebook-based samples may suffer from coverage errors regardless of the specific recruitment mechanism, as they are limited to platform users who may differ systematically from the general population. The lower IHME estimates relative to other probability-based surveys may reflect similar selection biases, suggesting that CTIS values do not necessarily represent a gold standard benchmark for mask-wearing prevalence.
+
+\subsection{Limitations}
+
+Several limitations warrant consideration. First, this study compares only two surveys, limiting generalizability to other contexts, populations, or survey topics. The specific biases we observed in CHBS may not replicate in other Facebook-recruited samples, and the effectiveness of propensity adjustment may vary depending on the characteristics of both the online sample and the reference survey.
+
+Second, the surveys were not collected at exactly the same time. CHBS data collection occurred between March and August 2020, while BCCS Wave 1 was collected in late August through mid-September 2020. For time-variant measures like mask-wearing, this temporal mismatch complicates direct comparison, as true population prevalence may have changed between collection periods. We addressed this by comparing CHBS estimates from the end of the collection period (August 2020) to BCCS and by examining the trajectory of CHBS estimates over time, but some residual confounding between survey method and timing may remain.
+
+Third, the variables available for propensity modeling were limited to those collected in both surveys: age, sex, region, household size, and educational attainment. Propensity score methods assume that selection into the treatment group (here, the Facebook sample) is fully explained by observed covariates—the assumption of ignorable treatment assignment. This assumption is unlikely to hold perfectly in practice. Unmeasured variables that predict both Facebook survey participation and outcomes of interest would introduce residual bias that propensity adjustment cannot correct. The differential effectiveness we observed for mask-wearing versus chronic conditions may partly reflect unmeasured confounding that correlates more strongly with time-variant health behaviors.
+
+Fourth, Facebook's advertising algorithm remains a black box. We cannot directly observe how FAM selects users to display survey advertisements, how it optimizes for engagement or reach, or how these processes interact with researcher-specified targeting criteria. The asymmetric age patterns we observed provide indirect evidence of algorithmic behavior, but the underlying mechanisms remain opaque. Changes to the algorithm over time—which platforms implement regularly for commercial reasons—may affect the replicability of findings from Facebook-recruited samples.
+
+Fifth, while we used BCCS as a reference survey for propensity adjustment, BCCS itself may contain biases. Although address-based probability sampling with a 54\% response rate represents a higher-quality design than convenience sampling, nonresponse bias may still affect estimates. The raking weights applied to BCCS adjust for observed demographic differences but cannot correct for unmeasured differences between respondents and nonrespondents.
+
+Finally, due to Facebook's platform policies, CHBS could not collect data on race, ethnicity, income, or political and religious identity. These variables are known to correlate with both health behaviors and survey participation, and their absence from the propensity model likely contributes to residual bias. The inability to adjust for these characteristics represents a fundamental limitation of Facebook-based recruitment that weighting strategies alone cannot overcome.
+
+\subsection{Practical Recommendations}
+
+Based on our findings, we offer several recommendations for researchers considering social media-based survey recruitment. First, when feasible, researchers should conduct small, high-quality probability sampling reference surveys alongside large-scale online data collection. The reference survey provides a benchmark for evaluating bias in the online sample and enables propensity score adjustment. Even a relatively small probability sample (BCCS had 1,421 respondents) can substantially improve estimates from a much larger convenience sample when used for propensity modeling.
+
+Second, researchers should exercise caution when using social media-recruited samples to estimate time-variant measures, particularly health behaviors that may correlate with social media use and information exposure. Our findings suggest that propensity adjustment may be less effective for these outcomes, and estimates may remain biased even after sophisticated weighting. For such measures, probability-based samples may be necessary to obtain valid population estimates.
+
+Third, researchers should not assume that achieving demographic balance on targeting variables ensures representativeness. FAM allows quota-like sampling on broad demographic categories, but our findings demonstrate that substantial within-category bias can persist. Using more granular categories for post-stratification or propensity modeling—when data permit—may reveal biases obscured by broader groupings.
+
+Fourth, researchers should report estimates under multiple weighting approaches and be transparent about the sensitivity of findings to methodological choices. The substantial differences we observed between post-stratification and propensity-adjusted estimates underscore that weighting decisions are consequential. Presenting results under alternative specifications allows readers to assess robustness and interpret findings appropriately.
+
+Fifth, researchers should consider the trade-offs inherent in different weighting approaches. Post-stratification guarantees exact alignment with population marginals on stratification variables but may perform poorly on other characteristics. Propensity adjustment optimizes balance across all included covariates but introduces variance and does not guarantee alignment with any specific benchmark. Combining propensity adjustment with calibration, as we implemented here, attempts to balance these considerations but adds complexity and may not always improve estimates.
+
+\section{Conclusion}
+
+This study evaluated whether propensity score adjustment based on a probability-sampled reference survey can improve estimates from a large Facebook-recruited sample. Our findings indicate that the effectiveness of this approach depends critically on the type of measure being estimated. For demographic characteristics and time-invariant health measures like chronic disease prevalence, propensity adjustment combined with calibration substantially improved alignment with population benchmarks. For time-variant health behaviors like mask-wearing, propensity adjustment did not improve—and may have worsened—alignment with external estimates.
+
+These results underscore both the promise and limitations of social media-based survey recruitment. Facebook Ads Manager offers unprecedented scale and speed for data collection, capabilities that proved valuable during the COVID-19 pandemic when rapid information was essential for public health response. However, the selection mechanisms inherent in social media platforms introduce biases that standard weighting approaches may not fully correct, particularly for outcomes that correlate with platform use and survey participation propensity.
+
+Our findings support the value of integrating probability and nonprobability samples in survey research. Small probability samples can serve as anchors for adjusting larger convenience samples, potentially combining the efficiency of online recruitment with the inferential rigor of probability sampling. However, researchers must carefully consider whether their outcomes of interest are likely to correlate with selection mechanisms, as propensity adjustment may be ineffective or counterproductive in such cases.
+
+Future research should examine whether the patterns we observed generalize to other platforms, populations, and outcome types. Methodological work on diagnostics for assessing when propensity adjustment is likely to succeed—and when it may fail—would provide valuable guidance for practitioners. As social media platforms continue to evolve and survey response rates continue to decline, developing robust methods for combining probability and nonprobability data sources will remain an important priority for survey methodology.
+
+
+
