@@ -144,6 +144,17 @@
 
 \LoadClass{book}
 
+% Save kernel's @dottedtocline (which tagpdf patches for accessibility)
+\let\uwthesis@orig@dottedtocline\@dottedtocline
+
+% tagpdf compatibility: define no-ops if tagpdf is not loaded
+\@ifundefined{tagpdfparaOff}{%
+  \let\tagpdfparaOff\relax
+  \let\tagpdfparaOn\relax}{}
+\@ifundefined{TagSuppressOn}{%
+  \let\TagSuppressOn\relax
+  \let\TagSuppressOff\relax}{}
+
 \ifproquest
   \typeout{Formatting for ProQuest}
   \@twosidefalse
@@ -340,13 +351,13 @@
 %
 \def\@makeparthead#1{ \vspace*{2pc} {\centering
  \ifnum \c@secnumdepth >\m@ne \large Part \thepart \par
- \vspace{10\p@} \fi 
+ \vspace{10\p@} \fi
   \uwsinglespace
-  \large\bf \uppercase\expandafter{#1}\par
+  \large\bfseries \MakeUppercase{#1}\par
  \nobreak \vspace{20\p@}} }
 %
 \def\@makesparthead#1{ \vspace*{2pc} {\centering
- \large\bf \uppercase\expandafter{#1}\par
+ \large\bfseries \MakeUppercase{#1}\par
  \nobreak \vspace{20\p@}} }
 %
 \def\part{%
@@ -384,16 +395,16 @@
 %
 %  Chapter headings
 %
-\def\@makechapterhead#1{ \vspace*{2pc} {\centering
+\def\@makechapterhead#1{\tagpdfparaOff \vspace*{2pc} {\centering
  \ifnum \c@secnumdepth >\m@ne \large \@chapapp{} \Thechapter \par
- \vspace{10\p@} \fi 
+ \vspace{10\p@} \fi
   \uwsinglespace
-  \large\bf \uppercase\expandafter{#1}\par
- \nobreak \vspace{20\p@}} }
+  \large\bfseries \MakeUppercase{#1}\par
+ \nobreak \vspace{20\p@}} \tagpdfparaOn}
 %
-\def\@makeschapterhead#1{ \vspace*{2pc} {\centering
- \large\bf \uppercase\expandafter{#1}\par
- \nobreak \vspace{20\p@}} }
+\def\@makeschapterhead#1{\tagpdfparaOff \vspace*{2pc} {\centering
+ \large\bfseries \MakeUppercase{#1}\par
+ \nobreak \vspace{20\p@}} \tagpdfparaOn}
 %
 \def\chapter{%
    \printchapternotes
@@ -470,22 +481,10 @@
 %
 \def\@dottedtocline#1#2#3#4#5{%
   \ifnum #1>\c@tocdepth \else
-    \vskip -\baselineskip % \@plus.2\p@%
+    \vskip -\baselineskip
     \vskip 1.2\baselineskip
-    {\leftskip #2\relax \rightskip \@tocrmarg \parfillskip -\rightskip
-     \parindent #2\relax\@afterindenttrue
-     \interlinepenalty\@M
-     \leavevmode
-     \@tempdima #3\relax
-     \advance\leftskip \@tempdima \null\nobreak\hskip -\leftskip
-     {#4}\nobreak
-     \leaders\hbox{$\m@th
-        \mkern \@dotsep mu\hbox{.}\mkern \@dotsep
-        mu$}\hfill
-     \nobreak
-     \hb@xt@\@pnumwidth{\hfil\normalfont \normalcolor #5}%
-     \par}%
-  \fi}
+  \fi
+  \uwthesis@orig@dottedtocline{#1}{#2}{#3}{#4}{#5}}
 
 %
 % ------ Special captions ---------------------
@@ -674,6 +673,7 @@
  
 \def\copyrightpage{                   % Prints the copyright page
     \cleardoublepage
+    \tagpdfparaOff
     \vspace{7pc}
     \begin{center}
       \par\vskip\z@ plus4fill\relax
@@ -682,10 +682,12 @@
       \@Author
       \par\vskip\z@ plus2fill\relax
     \end{center}
+  \tagpdfparaOn
   \let\copyrightpage\relax\relax}
  
 \def\titlepage{                   % Prints the title page
     \cleardoublepage
+    \tagpdfparaOff
     \vspace{7pc}
     \begin{center}
       {\uwsinglespace\Large
@@ -723,6 +725,7 @@
       \par\vskip\z@ plus1fill\relax
     \end{center}
      \vspace{2pc}\relax
+  \tagpdfparaOn
   \let\titlepage\relax}
  
 
@@ -735,10 +738,11 @@
 \newsavebox\abs@savebox% (\abs@savebox compliments of blerner@cs.washington.edu)
 \long\def\abstract#1{
    \cleardoublepage
+   \tagpdfparaOff
    \begin{center}
       \@School
       \par\vskip1pc
-      {\bf\@textofAbstract}%
+      {\bfseries\@textofAbstract}%
       \par\vskip1pc
       {\uwsinglespace \@Title \par}
       \par\vskip1pc
@@ -766,6 +770,7 @@
 %    \def\@@blankpage{A}
 %    \output=\expandafter{\expandafter\@blankpage\the\output}
 %   \fi
+   \tagpdfparaOn
    #1
    \vfill\clearpage
 %   \if@twoside\endgroup\fi
@@ -777,43 +782,46 @@
 %
 \def\textofToC#1{\gdef\@textofToC{#1}}  \textofToC{Table of Contents}
 \def\tableofcontents{\cleardoublepage
+   \tagpdfparaOff
    \chapter*{\@textofToC\@mkboth{}{}}
    \pagestyle{plain}
    \thispagestyle{plain}
    \setcounter{page}{1}
-   \hbox to\textwidth{\hfill Page}
+   \TagSuppressOn\hbox to\textwidth{\hfill Page}\TagSuppressOff
    {\let\footnotemark\relax  % in case one is in the title
     \uwsinglespace
    \@starttoc{toc}
     }
-   }
+   \tagpdfparaOn}
 %
 %   List of figures
 %
 
 \def\textofLoF#1{\gdef\@textofLoF{#1}}  \textofLoF{List of Figures}
-\def\listoffigures{\chapter*{\@textofLoF\@mkboth{}{}}
+\def\listoffigures{\tagpdfparaOff
+   \chapter*{\@textofLoF\@mkboth{}{}}
    \thispagestyle{plain}
    \addcontentsline{toc}{chapter}{\protect\@textofLoF}
-   \hbox to\textwidth{Figure Number \hfill Page}
+   \TagSuppressOn\hbox to\textwidth{Figure Number \hfill Page}\TagSuppressOff
    {\let\footnotemark\relax  % in case one is in the title
     \uwsinglespace
    \@starttoc{lof}
     }
-   }
+   \tagpdfparaOn}
 %
 %   List of tables
 %
 \def\textofLoT#1{\gdef\@textofLoT{#1}}  \textofLoT{List of Tables}
-\def\listoftables{\chapter*{\@textofLoT\@mkboth{}{}}
+\def\listoftables{\tagpdfparaOff
+   \chapter*{\@textofLoT\@mkboth{}{}}
    \thispagestyle{plain}
    \addcontentsline{toc}{chapter}{\protect\@textofLoT}
-   \hbox to\textwidth{Table Number \hfill Page}
+   \TagSuppressOn\hbox to\textwidth{Table Number \hfill Page}\TagSuppressOff
    {\let\footnotemark\relax  % in case one is in the title
     \uwsinglespace
    \@starttoc{lot}
     }
-   }
+   \tagpdfparaOn}
 %
 %  Bibliography
 %
@@ -835,8 +843,10 @@
 \def\textofAck#1{\gdef\@textofAck{#1}}  \textofAck{Acknowledgments}
 \long\def\acknowledgments#1{\chapter*{\@textofAck\@mkboth{}{}}
    \thispagestyle{plain}
+   \tagpdfparaOff
    #1\par
    \vfill
+   \tagpdfparaOn
    \let\acknowledgments\relax}
  
 %
@@ -845,8 +855,10 @@
 \def\textofDed#1{\gdef\@textofDed{#1}}  \textofDed{Dedication}
 \long\def\dedication#1{\chapter*{\@textofDed\@mkboth{}{}}
    \thispagestyle{plain}
+   \tagpdfparaOff
    #1\par
    \vfill
+   \tagpdfparaOn
    \let\dedication\relax}
  
 %
@@ -863,7 +875,7 @@
 %
 \renewenvironment{glossary}
   {\begin{list}{}{\setlength\itemindent{\parindent}
-   \def\makelabel##1{\footnotesize\uppercase{##1:}\hfill}\uwsinglespace}}
+   \def\makelabel##1{\footnotesize\MakeUppercase{##1:}\hfill}\uwsinglespace}}
   {\end{list}}
 
 % End of the thesis style
