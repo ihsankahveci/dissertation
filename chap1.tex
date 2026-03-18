@@ -7,6 +7,74 @@
 \section{Preamble}
 %\begin{singlespace}
 
+This chapter is currently under revision at a peer-reviewed journal, and the text and figures outside of this preamble section are unmodified from that submission. This preamble provides additional context for the study within the dissertation.
+
+This work originated during a research stay at the Max Planck Institute for Demographic Research (MPIDR) in Rostock, Germany. As a student of survey science, I was already involved in a U.S.-based survey project examining attitudes, perceptions, and prosocial health behaviors during COVID-19 using an online probability sampling panel. At MPIDR, I learned that one of my advisors, Daniela Perrotta, had led the data collection of a similar survey conducted through social media recruitment. The natural next step was to compare insights from these two surveys and examine how different recruitment strategies and weighting approaches affect substantive findings. Both datasets had already been collected by the time I began this project, and I was fortunate to have access to these two novel data sources thanks to my advisors.
+
+Within the dissertation, this chapter addresses a foundational question about coverage error and nonresponse bias in online recruitment. During the COVID-19 pandemic, traditional survey methods were largely infeasible, and social media platforms became a primary tool for rapid data collection. This shift made the post-adjustment of social media samples an urgent methodological question — one that requires a detailed understanding of Total Survey Error to evaluate when and how statistical corrections can recover population-level estimates from non-probability data.
+
+Earlier versions of this work were presented at the Population Association of America 2023 Annual Meeting, the American Sociological Association 2023 Annual Meeting, and the American Public Health Association 2024 Annual Meeting. I am grateful to my co-authors --- Daniela Perrotta, James H. Jones, and Zack W. Almquist --- for their contributions and guidance throughout this project. The comparative study design, all statistical analyses, and the writing are my own work; my co-authors provided access to data, methodological guidance, and editorial feedback.
+
+%\end{singlespace}
+
+
+\section{Introduction}
+
+ Surveys are the standard method for understanding the social world and human interaction. Survey sampling design is among the most important design features for obtaining high-quality information for scientific or policy purposes. Telephone surveys have been the standard practice for gathering household data in the U.S. since the mid-1980s, after computer-assisted telephone interviewing (CATI) surveys were introduced in 1971 by 1971 by Chilton Research Services for AT\&T; before that, the standard for survey administration for households was addressed based sampling either in person or via the US postal service. With the introduction of widespread use of Cell phones and low response rates to phone-based interviews due to over-saturation by market researchers, address-based sampling has come back as the gold standard. However, address-based sampling has also seen a high drop-off in response rates\citep{wang_forecasting_2015}, and the cost has started to become prohibitive \citep{stern_state_2014, thornton_recruiting_2016}. This change in the survey landscape has massively increased interest in online surveys to provide a method for quick deployment and large-scale sampling in a short time period. This can be particularly useful during pandemics  \citep{grow_addressing_2020, salomon_us_2021} or disasters \citep{alexander_impact_2019, maas_facebook_2019}.
+
+Online surveys come three basic formats: (1) Classic random sampling (typically on accounts; \citep{feehan_using_2019}; (2) algorithmic sampling \citep{grow_is_2022, samuels_power_2014, zindel_social_2023}; and (3) panel surveys re-weighted to population metrics (\citeauthor{ipsos_knowledgepanel_nodate, yougov_panel_nodate}). As with any survey, there are two main issues: (i) selection bias and (ii) response bias. Often, online surveys do not contain a “representative sample” of the target population (e.g., Facebook’s population is typically younger and wealthier than the US general population). This selection bias can be adjusted by using sample weights or regression methods. Response bias is another issue that can be distinct in online surveys (e.g., a respondent on Facebook may be unwilling to report income because of worry Facebook will use it in another context). This bias can be adjusted by classic raking weights \citep{gelman_high-frequency_2016} or model-based calibration weights \citep{baker_research_2010}. However, there can be issues around both approaches due to collecting detailed demographic information, which has ethical, political, and sometimes even platform limitations.
+
+Despite the apparent success of the large-online surveys for social science research \citep{zhang_quota_2020, wang_forecasting_2015}, public policy and public health; \citep{feehan_using_2019, salomon_us_2021, reinhart_open_2021} there is still much debate within the literature as to most appropriate use of these methods for research purposes. Literature shows that careful recruitment of respondents is at least as important as post hoc adjustments. Contrary to popular opinion, larger sample sizes do not guarantee less noise. Instead, small biases are compounded as the sample size increases. Biased large samples produce narrow confidence intervals with incorrect point estimates, often referred to as the Big Data Paradox. Critiques suggest that large-scale online surveys must be subjected to higher methodological standards \citep{bradley_unrepresentative_2021, ruths_social_2014}.
+
+To solve this problem, scholars suggested distributing surveys using social media advertising platforms that allow user targeting based on demographics (a.k .a quota sampling). Among them, Facebook Ads Manager (hereafter FAM) is widely used thanks to its large user base (~2.8 billion users globally) and relatively cheaper costs \citep{grow_addressing_2020, iannelli_facebook_2020}. Researchers can mimic stratification sampling by dynamically adjusting the targeting of their survey to recruit more responses from under-sampled groups. However, this solution is not free from limitations. (I) The population characteristics of the users of different social media platforms are not homogeneous. Platform-specific features draw particular subgroups into particular social media platforms. In this case, several studies showed that Facebook users are skewed towards younger, educated, white women – a common finding on most platforms except Reddit.\citep{hargittai_potential_2020, ribeiro_how_2020}. When the samples are too skewed, biases are not guaranteed to cancel out but magnified \citep{mercer_comparing_2023}.  (II) FAM is not based on random sampling; it uses a targeting algorithm designed for marketing purposes. It's not programmed to show the survey ad to the users of a targeted subgroup with equal probability. The algorithm optimized to maximize the number of clicks (reach), not representative of the underlying population. Further, we are not provided with the algorithm or its properties, so we do not know what bias this induces or how it might correlate with the outcome of interest.  It is also highly influenced by the recruitment strategy (e.g., the banner ad used on the platform for recruitment into the survey; \citep{chiu_effects_2020}). We call this sampling schema as algorithmic sampling.
+
+It's hard to trace how algorithmic selection results in survey responses. In general, researchers have tended to assume that, conditioned on critical variables, the algorithmic selection does not correlate with the outcome of interest; however, this is typically an untested assumption. The algorithms used at the platform's backend are often proprietary and opaque, so most researchers don't have any insight or knowledge of the process. They are also very dynamic and typically change with the available audience of the platform and who else is advertising when the survey is run. Companies often make changes according to their commercial needs, which do not necessarily include the scientific rigor of the existing research projects \citep{lazer_parable_2014}. Several studies examined the differences between the samples recruited via FAM, other online surveys, and traditional surveys \citep{sances_missing_2021, kalimeri_traditional_2020, ribeiro_how_2020, grow_is_2022, chiu_effects_2020}. Results are inconclusive on whether samples recruited via FAM are unbiased after post-adjustment. 
+
+In this paper, we compare the results of a survey collected via recruitment on Facebook’s ads platform with an online address-based recruitment (i.e., postal recruitment) survey. Both surveys centered on prosocial and anti-social activity during the COVID-19 pandemic, were collected simultaneously, and contained questions that can be harmonized. Using bootstrap methods, we compare the point estimates and distribution of critical demographic characteristics and outcome variables (e.g., mask-wearing). Both surveys use a form of weighting to limit the selection and response bias in the samples. 
+
+\section{Background}
+
+Social science researchers' interest in social media platforms as sources of data and survey recruitment infrastructure represents a relatively recent phenomenon \citep{lazer_computational_2020, ruths_social_2014}. Among available platforms, Facebook has emerged as the most widely studied option, given its unprecedented global reach of over 3 billion monthly active users worldwide, including approximately 239 million in the United States \citep{meng_statistical_2018}. This scale of population coverage has made the platform particularly attractive to demographic researchers seeking to study populations and behaviors difficult to capture through traditional data collection methods.
+
+Early applications of Facebook data focused on leveraging aggregated user statistics available through the platform's Application Programming Interface (API) to estimate demographic phenomena in contexts lacking high-quality administrative data. Researchers used these data to study international migration stocks \citep{zagheni_leveraging_2017}, immigrant assimilation patterns \citep{stewart_rock_2019}, global fertility trends \citep{ribeiro_how_2020}, population displacement from natural disasters \citep{alexander_impact_2019}, and mobility patterns \citep{blondel_survey_2015}. These studies demonstrated that passively collected Facebook user data could provide timely insights into demographic processes that traditional censuses and surveys capture only with substantial delay or not at all.
+
+\subsection{Facebook-Based Survey Recruitment}
+
+More recently, researchers have shifted attention from passive observation of aggregated user data to active recruitment of survey participants through Facebook's advertising platform. Facebook's Marketing API, which manages ad campaigns across both Facebook and Instagram (with approximately 140 million US users), enables researchers to target specific demographic groups and track recruitment performance in real time. This infrastructure has been shown to address key survey challenges related to timeliness, coverage, and cost-effectiveness \citep{grow_addressing_2020, zindel_social_2023}. 
+
+Notable applications include industry-academic partnerships with access to proprietary platform data, such as the COVID-19 Trends and Impact Survey conducted by Facebook and Carnegie Mellon University's Delphi group \citep{salomon_us_2021}, which recruited millions of respondents worldwide. Other innovative approaches have leveraged online samples to estimate characteristics of both online and offline populations through network-based survey estimation \citep{feehan_using_2019}. However, such approaches require access to proprietary data to achieve low-bias sampling, limiting their availability to most researchers.
+
+For researchers without proprietary platform access, Facebook's publicly available advertising system provides an alternative recruitment mechanism particularly useful for reaching populations where traditional methods are ineffective, such as marginalized or stigmatized groups. Researchers have successfully used Facebook advertising to recruit hard-to-reach populations, including substance users \citep{borodovsky_studying_2018, daniulaityte_twitter-based_2018, bold_exploring_2016}, smokers and former smokers \citep{carter-harris_beyond_2016, guillory_recruiting_2018, machado_facebook_2019, pepper_how_2019}, domestic violence survivors \citep{archer-kuhn_recruitment_2022}, and immigrant populations \citep{potzschke_migrant_2017}. Facebook advertising also served as an important recruitment tool during the COVID-19 pandemic, when in-person data collection became infeasible \citep{perrotta_behaviours_2021}. For a comprehensive review of surveys using Facebook Ads as a recruitment mechanism, see \citet{zindel_social_2023}.
+
+Despite these successful applications, social media platforms introduce several sources of bias that threaten sample representativeness. Digital divides systematically exclude individuals without internet access or social media accounts, under-representing older adults, lower-income populations, and rural residents \citep{blank_representativeness_2017, ribeiro_how_2020, feehan_using_2019}. Self-selection bias arises when individuals who engage with survey advertisements differ systematically from non-respondents, compounded by platform algorithms that optimize ad delivery for engagement rather than representativeness \citep{baker_research_2010}. The algorithmic selection process remains opaque, as platforms do not disclose how proprietary targeting systems determine ad distribution. 
+
+While recent methodological work examines how advertisement design, campaign objectives, and incentives affect response quality, most studies focus on data quality metrics rather than sample representativeness. As \citet{bradley_unrepresentative_2021} demonstrated, large samples can exhibit substantial bias, and standard survey weights do not necessarily correct for selection mechanisms inherent in social media recruitment. This study addresses this gap by systematically comparing a Facebook-recruited sample to a high-quality address-based probability sample and evaluating alternative weighting strategies: post-stratification (as implemented in the original study), propensity score adjustment, and propensity adjustment combined with calibration to population marginals.
+
+
+\section{Data and Methods}
+\subsection{Data Sources}
+We compare two surveys fielded during the COVID-19 pandemic: the COVID-19 Health Behavior Survey (CHBS), which recruited 30,000 US participants via Facebook Ads Manager between March and August 2020 \citep{perrotta_behaviours_2021}, and the NSF-sponsored Behavioral Change COVID-19 Survey (BCCS), a nationally representative longitudinal survey of 1,421 individuals across three waves between September 2020 and June 2021 \citep{sutton_adherence_2022}. Table~\ref{table:data} summarizes key features of both surveys.
+
+
+\begin{table}[h]
+\centering
+\caption{Survey Characteristics}
+\label{table:data}
+\tagpdfsetup{table/header-rows={1}}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Survey           & COVID-19 Health Behavior & Behavioral Change COVID-19 \\ 
+\midrule
+Sampling Frame   & Facebook Ads Manager     & Ipsos KnowledgePanel      \\ 
+Sample Size      & 30,000 (US respondents)  & 1,421 (Wave 1 respondents) \\ 
+Data Collection  & March 13--August 12, 2020 & August 31--September 15, 2020 \\ 
+Weighting Method & Post-stratification (ACS 2018) & Raking (rural vs. non-rural) \\ 
+Strata Variables & age, sex, region         & age, sex, education, race, income, \\ 
+                 &                          & region, metropolitan statistical area \\ 
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsubsection{COVID-19 Health Behavior Survey}
 
 COVID-19 Health Behavior Survey (CHBS) was conducted between March 13 and August 12, 2020, in 8 countries (i.e., Belgium, France, Germany, Italy, the Netherlands, Spain, the United Kingdom, and the United States). The recruitment is done via targeted ads in the Facebook Ads Manager (FAM). Researchers created different advertising campaigns per country to prevent marketing algorithm from focusing on a specific user group and then stratified each campaign by sex, age, and region. They used six different images for every stratum to reach a wider audience. 
@@ -117,7 +185,6 @@ attainment showed minimal improvement. Propensity adjustment combined with calib
 
 These improvements in demographic representativeness through propensity adjustment combined with calibration suggest that this two-step approach successfully addresses the selection biases introduced by social media recruitment. The following sections examine whether these improvements translate to more accurate estimates of public health measures.
 
-
 \begin{table}[!t]
 \caption{Comparison of Demographic Characteristics Across Surveys}
 \label{tab:c1_demographics}
@@ -167,7 +234,6 @@ Female & 51.8\% (50.6\% - 52.7\%) & 56.3\% (55.2\% - 57.4\%)$^{\dagger}$ & 51.3\
 \item $^{\dagger}$ 95\% confidence interval does not contain ACS benchmark estimate. 
 \end{tablenotes}
 \end{table}
-
 
 
 \begin{table}[!t]
@@ -265,7 +331,7 @@ Weighting Method & Mask-Wearing & Chronic Conditions \\
 \bottomrule
 \end{tabular}
 \begin{tablenotes}
-\footnotesize
+%\footnotesize
 \item $^{\dagger}$ 95\% confidence interval does not overlap with BCCS.
 \item BCCS: Address-based probability sampling (N=1,421).
 \item CHBS Propensity: Propensity score adjustment using BCCS as reference.
@@ -334,5 +400,6 @@ Our findings support the value of integrating probability and nonprobability sam
 
 Future research should examine whether the patterns we observed generalize to other platforms, populations, and outcome types. Methodological work on diagnostics for assessing when propensity adjustment is likely to succeed—and when it may fail—would provide valuable guidance for practitioners. As social media platforms continue to evolve and survey response rates continue to decline, developing robust methods for combining probability and nonprobability data sources will remain an important priority for survey methodology.
 
+\clearpage
 
 
