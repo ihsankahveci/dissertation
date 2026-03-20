@@ -672,7 +672,9 @@
 
  
 \def\copyrightpage{                   % Prints the copyright page
-    \cleardoublepage
+    \clearpage
+    \thispagestyle{empty}
+    \tagstructbegin{tag=Sect}
     \tagpdfparaOff
     \vspace{7pc}
     \begin{center}
@@ -683,6 +685,7 @@
       \par\vskip\z@ plus2fill\relax
     \end{center}
   \tagpdfparaOn
+  \tagstructend
   \let\copyrightpage\relax\relax}
  
 \def\titlepage{                   % Prints the title page
@@ -844,7 +847,8 @@
 \long\def\acknowledgments#1{\chapter*{\@textofAck\@mkboth{}{}}
    \thispagestyle{plain}
    \tagpdfparaOff
-   #1\par
+   {\setlength{\parindent}{0pt}%
+   #1\par}
    \vfill
    \tagpdfparaOn
    \let\acknowledgments\relax}
@@ -855,10 +859,8 @@
 \def\textofDed#1{\gdef\@textofDed{#1}}  \textofDed{Dedication}
 \long\def\dedication#1{\chapter*{\@textofDed\@mkboth{}{}}
    \thispagestyle{plain}
-   \tagpdfparaOff
    #1\par
    \vfill
-   \tagpdfparaOn
    \let\dedication\relax}
  
 %
