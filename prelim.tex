@@ -17,8 +17,7 @@
 \titlepage
 
 \abstract{
-    Your abstract text goes here. The uwthesis class will 
-    automatically generate the header with your name and title.
+    Survey research faces an existential crisis. Response rates for major surveys have declined steadily over several decades, and the costs associated with maintaining high-quality probability sampling panels have become prohibitive for all but the most well-resourced organizations. Populations of increasing scientific and policy relevance, such as individuals experiencing homelessness and those who use drugs, are systematically excluded from address-based sampling frames. These challenges necessitate the development of non-probability methods that support valid population inference. This dissertation extends the Total Survey Error (TSE) framework to evaluate two alternatives: population estimates derived from algorithmically targeted online samples and survey data collected through network sampling and aggregated relational data. Application of the TSE framework to these methods demonstrates that each introduces distinct error sources that require careful attention to design and statistical adjustment. Social media recruitment via advertising platforms can rapidly yield large, low-cost samples; however, algorithmic optimization for engagement introduces selection bias, leading to samples that overrepresent certain demographic groups, such as college graduates. Propensity score adjustment combined with calibration using a probability sampling reference survey can substantially correct these biases, but its effectiveness depends on the relationship between selection mechanisms and the outcome of interest. Adjustment performs well for time-invariant measures, such as chronic health conditions, but less effectively for time-variant measures, such as health behaviors that may correlate with social media use and information exposure. Survey mode, whether interviewer-administered or self-administered, shapes measurement error in population-specific ways. Interviewer presence improves response rates but can influence response content, and the direction of this influence depends on the social expectations associated with the population. Among individuals experiencing homelessness, social desirability bias appears to reverse: the socially expected role of demonstrating need may create pressure to report worse health when an interviewer is present. These findings support a hybrid approach in which interviewers administer questions where completeness is paramount, while respondents complete sensitive questions independently. Network-based data collection methods, particularly those using aggregated relational data, offer a cost-effective approach to characterizing the social networks of hidden populations. When combined with social media recruitment, these methods can produce diverse samples at a competitive cost, provided that researchers attend to design decisions and post-adjustment strategies. The resulting network data reveal that participants maintain broad acquaintance ties to other people who use drugs but report far fewer trusted contacts, a distinction with direct implications for how harm reduction resources might be disseminated. However, the overrepresentation of highly active users remains a limitation. As traditional probability sampling becomes increasingly difficult to sustain, online and network sampling methods are likely to continue to grow in adoption. The central question is no longer whether researchers will use these methods, but how to use them effectively and responsibly. This dissertation provides practical tools and conceptual clarity to support this effort, while recognizing that translating the TSE vocabulary into practice requires ongoing methodological development across survey methodology, demography, public health, and the social sciences.
 }
 
 \tableofcontents
@@ -26,8 +25,46 @@
 \listoftables
 
 \acknowledgments{
-    I would like to thank...
+
+ To Zack, for being a great advisor and opening so many doors for me. You taught me so much and gave me the space to grow as a scholar.
+
+To my committee members, Emma, Tyler, and Pelle --- thank you for all your feedback, support, and time. Especially Pelle, for spending an entire day driving around survey sites with me --- and for that delicious sandwich.
+
+ To June, my academic buddy. Two people cannot be more different, yet somehow get along so well. You kept me accountable and covered my back. I truly could not have done this without you.
+
+ To my lab mates: Aja for teaching me spatial statistics, Liz for collecting all the surveys together, and Emily for literally making my dream project come together.
+
+ To my grad school friends --- Allie, Courtney, Jessica, Adam, Des, Aryaa, Nick, Hugo, Aasli, Jess, and Aryaa. Lauren and Maria, for being such good travel buddies. Tyler and Ryan, for letting me crash your room for free at ASA. Yuan, for all the peer mentoring sessions. Selen, for sharing the dance floor many times. And Ramin --- among all the things, thank you for helping me move. That was so nice.
+
+ To the Sociology Department, for providing such a supportive, non-competitive, and stimulating environment. Shout out to Nathalie and Jerry, for teaching me how to lead focus groups by throwing me in the deep end. Kyle and Sarah, for all your understanding and mentorship. Ulrika, for being the best staff.
+
+ To my first advisor, Steve. I cannot thank you enough. I learned so much from you, and I always left our conversations feeling passionate and energized. It was incredibly generous of you to introduce me to Zack.
+
+ Throughout this journey, I have met and collaborated with amazing scholars. Amy, for taking me to APHA and introducing me to all the homelessness researchers. Bri, for your excitement for harm reduction and for finally getting me into a research project I am passionate about. Jennie, for pulling strings to get me on stage in Ohio on a moment's notice.
+
+ I have been fortunate to be involved with so many research centers. To CSDE, for all the training and funding opportunities --- thank you Sara and Jessica for supporting me in times of need. Thank you Lizzie for the free breakfast at PAA 2024 and free accommodation at PAA 2025. To the Center for Informed Public, for all the Tuesday lunches and the amazing data infrastructure --- especially Mert and Sydney, for giving me such great ideas and helping with my job applications. To the eScience Institute, for the spectacular office space, free coffee, and surprise lunches.
+
+ To the Max Planck Institute for Demographic Research, for hosting me several times. I met such brilliant friends and scholars who are inspiring and always down for a good time: Athina, Maria, Jessica, Esther, Lara, Daniela, Ebru, and Zafer. Special thanks to Ole for being an amazing mentor and literally making me sit down and finish my dissertation.
+
+ To the King County Regional Homelessness Authority --- Janelle, Cathea, Daniel, Ben, and Joe --- for letting me join the ride for the unsheltered count. It was such an adventure and so insightful. Thank you for all your work on handling Seattle's homelessness crisis.
+
+ To JW, for getting me an internship, helping me prep for interviews, and teaching me how to write good survey questions. Rose, for being such a cool mentor. Sam, for all the peer programming sessions. And Sarah, for being an amazing manager. I learned a lot from all of you.
+
+ I am grateful to Biray Kollu\u{g}lu, my first academic mentor, for believing in me since I was a freshman. I am particularly indebted to the long conversations we had in her office. I would also like to thank Bar\i\c{s} B\"uy\"ukokutan and Tuna Kuyucu for sparking my interest in sociological thinking with their excellent teaching.
+
+ To Taylan, Feyza, and Ibrahim, for always being down to discuss my ideas and offer emotional support, despite the time zone difference. I miss you a lot. To John and Lydia, my Thanksgiving family. To Ruth and Joe, for hosting me at their gorgeous house for a writer's retreat. To Deb, for all the free coffee and sick tunes while I wrote.
+
+ To my partner Bettye, who made me wear my glasses for the defense, helps me manage my ADHD, and brings the kind of positive energy to my life that I still can't quite explain. I am so grateful for your support and always surprised by how patient you are with me.
+
+\vspace{1.5em}
+\rule{\textwidth}{0.4pt}
+\vspace{0.5em}
+
+ Partial support for this research came from a Eunice Kennedy Shriver National Institute of Child Health and Human Development research infrastructure grant, P2C HD042828, to the Center for Studies in Demography \& Ecology at the University of Washington; National Science Foundation CAREER Grant \#SES-2142964; and UW Population Health Initiative Tier 3 Grant. The content is solely the author's responsibility and does not necessarily represent official NIH or NSF views.
 }
-%\copyrightpage
+
+\dedication{\begin{center}to my beloved sister, Vildan\end{center}}
+
+\copyrightpage
 %\maketitle
 %\copyrightpage

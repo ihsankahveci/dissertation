@@ -17,59 +17,26 @@ Earlier versions of this work were presented at the Population Association of Am
 
 \section{Introduction}
 
-In 2024, the U.S. Department of Housing and Urban Development estimated 771,480 people
-experiencing homelessness on a single night --- the highest count since reporting began \parencite{us_department_of_housing_and_urban_development_annual_2024}. 
-These estimates directly determine federal funding allocations to local Continuum of Care agencies, 
-with billions of dollars distributed annually based on population counts and demographic composition. 
-Yet the dominant methodology for producing these figures --- the Point-in-Time count --- 
-has been widely criticized for undercounting unsheltered populations, 
-offering limited demographic detail, and incurring high operational costs \citep{kushel_toward_2023, tsai_risk_2015}. 
-Getting the count wrong means getting the resources wrong.
+Surveys of people experiencing homelessness are essential for understanding the health, service needs, and demographic composition of one of the most marginalized populations in the United States. In 2024, the U.S. Department of Housing and Urban Development estimated 771,480 people experiencing homelessness on a single night---the highest count since reporting began \parencite{us_department_of_housing_and_urban_development_annual_2024}. These estimates directly determine federal funding allocations to local Continuum of Care agencies, with billions of dollars distributed annually based on population counts and demographic composition. Yet collecting high-quality survey data from this population poses acute methodological challenges: people experiencing homelessness are geographically dispersed, lack stable contact information, cycle between sheltered and unsheltered settings, and are frequently undercounted by existing enumeration methods \parencite{kushel_toward_2023, tsai_risk_2015}. The dominant methodology for national estimates---the Point-in-Time count---has been widely criticized for undercounting unsheltered populations and offering limited demographic detail. 
 
-Researchers have responded by developing innovative survey approaches 
-to improve population coverage and sample representativeness. 
-Among the most promising is the use of self-administered mobile and web surveys, 
-where respondents complete questionnaires on their own phones or at public library computers. 
-This approach dramatically reduces interviewer labor costs and expands geographic reach. 
-Studies indicate that mobile phone prevalence among people experiencing homelessness 
-is approaching that of the general population, making digital surveys increasingly feasible \parencite{rhoades_no_2017}. 
-More importantly, self-administered surveys enable longitudinal data collection --- 
-presenting opportunities to examine long-term health and behavioral impacts of homelessness. 
+Researchers have responded by developing complementary survey approaches that go beyond enumeration to collect richer data on health, service use, and living conditions. Among the most promising is the use of self-administered mobile and web surveys, where respondents complete questionnaires on their own devices or at public access points such as libraries and shelters. This approach reduces interviewer labor costs, expands geographic reach, and can improve coverage of hard-to-reach subgroups---including youth experiencing homelessness, a population that is notoriously difficult to recruit through traditional survey methods \parencite{auerswald_youth_2002}. Studies indicate that mobile phone prevalence among people experiencing homelessness is approaching that of the general population, making digital surveys increasingly feasible \parencite{rhoades_no_2017}. More importantly, self-administered surveys enable longitudinal data collection, presenting opportunities to examine long-term health and behavioral trajectories that cross-sectional counts cannot capture.
+
 But what happens to data quality when we remove the interviewer? 
 The survey methodology literature offers competing predictions. 
-On one hand, interviewer-administered surveys tend to produce higher completion rates 
-and more consistent responses, as interviewers can encourage participation 
-and clarify questions \citep{dillman_why_2006, mains_effectiveness_2003, rubenstein_telephone_2015}. 
-Self-administered surveys are more susceptible to item nonresponse 
-as participants skip questions to finish quickly \citep{mork_problems_1970, magraw-mickelson_survey_2022}. 
-On the other hand, interviewer presence introduces social desirability bias, 
-leading respondents to present themselves in a favorable light \citep{nederhof_methods_1985, krumpal_determinants_2013}. 
-This bias may be amplified among marginalized populations, 
-who may feel additional pressure to conform to perceived expectations \citep{dancona_measuring_2014, riggle_online_2005}.
+On one hand, interviewer-administered surveys tend to produce higher completion rates and more consistent responses, as interviewers can encourage participation and clarify questions \citep{dillman_why_2006, mains_effectiveness_2003, rubenstein_telephone_2015}. Self-administered surveys are more susceptible to item nonresponse as participants skip questions to finish quickly \citep{mork_problems_1970, magraw-mickelson_survey_2022}. On the other hand, interviewer presence introduces social desirability bias, leading respondents to present themselves in a favorable light \citep{nederhof_methods_1985, krumpal_determinants_2013}. 
+This bias may be amplified among marginalized populations, who may feel additional pressure to conform to perceived expectations \citep{dancona_measuring_2014, riggle_online_2005}.
 
-The challenge is that most research on survey mode effects comes from general population studies 
-with respondents who are relatively technologically comfortable and less concerned about marginalization. 
+The challenge is that most research on survey mode effects comes from general population studies with respondents who are relatively technologically comfortable and less concerned about marginalization. 
 People experiencing homelessness face distinct circumstances: 
 they interact frequently with service providers who assess their needs, 
-they may hold different expectations about how they should present themselves, 
-and they vary widely in their familiarity with digital technology. 
-Recent observational studies have begun examining digital surveys with this population. 
-The PATHS study in Los Angeles County found that mobile survey participants were younger, 
-more likely to be female, and showed different racial composition 
-compared to the broader unsheltered population \citep{kuhn_periodic_2025}. 
-However, such comparisons cannot distinguish selection effects --- who chooses to participate in digital surveys --- from mode effects --- 
-how the survey method itself influences responses.
+they may hold different expectations about how they should present themselves, and they vary widely in their familiarity with digital technology. Recent observational studies have begun examining digital surveys with this population. The PATHS study in Los Angeles County found that mobile survey participants were younger, more likely to be female, and showed different racial composition compared to the broader unsheltered population \citep{kuhn_periodic_2025}. However, such comparisons cannot distinguish selection effects --- who chooses to participate in digital surveys --- from mode effects --- how the survey method itself influences responses.
 
 This study provides the first experimental evidence on survey mode effects 
 among people experiencing homelessness. 
-We randomly assigned participants in a respondent-driven sampling survey in King County, Washington, 
-to either an interviewer-administered condition or a self-administered tablet condition. 
-This design isolates mode effects from selection effects, 
-allowing us to identify how removing the interviewer changes response patterns.
+We randomly assigned participants in a respondent-driven sampling survey in King County, Washington, to either an interviewer-administered condition or a self-administered tablet condition. This design isolates mode effects from selection effects, allowing us to identify how removing the interviewer changes response patterns.
 
 Our findings reveal that survey mode shapes data quality in ways both expected and surprising. 
-As anticipated, self-administered surveys produced higher rates of missing data 
-and yielded younger samples, reflecting differential comfort with technology. 
+As anticipated, self-administered surveys produced higher rates of missing data, though contrary to expectations, the two conditions did not differ significantly in demographic composition.
 But the effects on sensitive questions defied conventional expectations. 
 Respondents in the self-administered condition reported \textit{better} health 
 than those in the interviewer-administered condition --- 
@@ -500,7 +467,7 @@ Health    & 0.7  & 3.9  & 0.097  \\
 
 \subsection{Demographic Characteristics}
 
-Table~\ref{tab:demographics} presents the distribution of demographic characteristics across survey conditions. We compare gender, age, race, and ethnicity distributions to assess whether survey mode affects demographic reporting, as predicted by H2.
+Table~\ref{tab:c2_demographics} presents the distribution of demographic characteristics across survey conditions. We compare gender, age, race, and ethnicity distributions to assess whether survey mode affects demographic reporting, as predicted by H2.
 
 
 \subsection{Demographic Characteristics}
@@ -550,7 +517,7 @@ Variable & Category & Baseline & Treatment \\
 The distribution of gender did not differ significantly between conditions ($\chi^2 = 0.52$, df = 2, $p = 0.770$). The proportions of respondents identifying as Male (64.5\% vs.\ 68.0\%) and Female (33.6\% vs.\ 29.6\%) were similar across Baseline and Treatment. The proportion identifying as Other gender was nearly identical (2.0\% vs.\ 2.4\%). Missing responses were higher in Treatment (4 respondents, 2.4\%) than in Baseline (1 respondent, 0.7\%), consistent with H1. Contrary to H2b, which predicted higher female participation in the self-administered condition based on PATHS findings, we observed no difference in gender distribution between conditions.
 
 \paragraph{Age.}
-The distribution of age did not differ significantly between conditions ($\chi^2 = 8.62$, df = 5, $p = 0.125$). However, Treatment respondents showed a somewhat younger distribution. The 25--34 age group comprised 30.4\% of the Treatment sample compared to 20.9\% of Baseline. Conversely, the 55--64 age group was underrepresented in Treatment (8.8\% vs.\ 17.0\%). The 35--44 age group was the largest category in both conditions (39.9\% in Baseline, 35.2\% in Treatment). The proportions in the 18--24, 45--54, and 65+ categories were similar across conditions. Missing responses were higher in Treatment (4 respondents, 2.4\%) than in Baseline (0 respondents, 0\%). While not statistically significant, this pattern is consistent with H2a, which predicted a younger age distribution in the self-administered condition due to differential comfort with technology.
+Neither the categorical age distribution ($\chi^2 = 8.62$, df = 5, $p = 0.125$) nor mean age ($t = 0.84$, df = 242, $p = 0.404$; Baseline: 42.2 years, Treatment: 41.0 years) differed significantly between conditions. The 35--44 age group was the largest category in both conditions (39.9\% in Baseline, 35.2\% in Treatment), and proportions in the remaining age categories were broadly comparable. Missing responses were higher in Treatment (4 respondents, 2.4\%) than in Baseline (0 respondents, 0\%). These results do not support H2a, which predicted a younger age distribution in the self-administered condition due to differential comfort with technology.
 
 \paragraph{Race \& Ethnicity.}
 The distribution of race differed significantly between conditions ($\chi^2 = 18.3$, df = 6, $p = 0.006$). Several categories showed similar proportions across conditions: American Indian or Alaska Native (10.8\% vs.\ 10.5\%), Black/African American (20.9\% vs.\ 18.6\%), and White (48.9\% vs.\ 46.8\%). However, notable differences emerged in several categories. Native Hawaiian or Pacific Islander was lower in Treatment (0.8\% vs.\ 2.9\%). Asian or Asian American appeared only in Treatment (2.4\% vs.\ 0\%). Multiracial was lower in Treatment (12.1\% vs.\ 16.6\%). Another race was substantially higher in Treatment (8.9\% vs.\ 0\%). The higher proportion selecting Another race in Treatment likely reflects the harmonization process described in Section 4.2: Treatment respondents who selected Middle Eastern or Arab or provided open-ended responses were recoded into this category, whereas Baseline did not include these options. Missing responses were higher in Baseline (14 respondents, 9.2\%) than in Treatment (5 respondents, 3.9\%).
@@ -599,7 +566,7 @@ Our findings offer several insights for researchers and practitioners designing 
 
 The presence of both higher missing rates and a shift in response patterns 
 suggests that interviewer presence affects data quality in multiple ways: 
-it reduces item nonresponse while simultaneously influencing the content of responses 
+it reduces nonresponse while simultaneously influencing the content of responses 
 toward socially expected answers. 
 This trade-off has practical implications for survey design. 
 Questions where completeness is paramount may benefit from interviewer administration, 
@@ -612,7 +579,7 @@ and respondents completing sensitive questions independently.
 
 \subsection{Demographic Differences}
 
-The self-administered condition showed a somewhat younger distribution, though this difference did not reach statistical significance (p = 0.125). Treatment respondents were more concentrated in the 25--34 age group (30.4\% vs. 20.9\%) and less represented in the 55--64 age group (8.8\% vs. 17.0\%). This pattern is consistent with H2a's prediction that younger respondents would be more comfortable with tablet-based surveys \citep{pew_research_center_older_2014}, though this difference did not reach statistical significance, likely due to the modest sample sizes. This age pattern represents both a weakness and an opportunity. Self-administered surveys may somewhat underrepresent older adults experiencing homelessness, but could be strategically deployed to improve coverage of youth experiencing homelessness, a population that is notoriously difficult to recruit in traditional PIT counts \parencite{auerswald_youth_2002}.
+The two conditions did not differ significantly in age distribution, whether measured categorically ($\chi^2 = 8.62$, df = 5, $p = 0.125$) or by mean age ($t = 0.84$, df = 242, $p = 0.404$). This result does not support H2a's prediction that younger respondents would be more comfortable with tablet-based surveys \parencite{pew_research_center_older_2014}. However, the absence of a significant age difference is itself noteworthy: it suggests that self-administered tablets did not disproportionately exclude older adults, a concern frequently raised about technology-mediated survey modes in marginalized populations. This finding implies that self-administered methods could be deployed among people experiencing homelessness without systematically sacrificing coverage of older respondents.
 
 Our findings on gender and race differed from those observed in the PATHS study \citep{kuhn_periodic_2025}. While PATHS found higher female participation and overrepresentation of White individuals in their mobile survey sample, we observed no gender difference and no meaningful difference in White representation (48.9\% vs. 46.8\%). The statistically significant race difference we observed (p = 0.006) was driven primarily by the ``Another race'' category, which likely reflects questionnaire design differences rather than true mode effects, as described in Section 4.2.. 
 These differences likely reflect the distinction between self-selection and random assignment. 
@@ -700,7 +667,7 @@ These differences may affect comparisons beyond mode effects alone.
 
 This study provides experimental evidence on how survey mode affects response patterns 
 among people experiencing homelessness. 
-By randomly assigning participants to interviewer-administered and self-administered conditions, 
+By assigning participants to interviewer-administered and self-administered conditions, 
 we isolated mode effects from the selection effects that confound observational comparisons. 
 Our findings reveal a trade-off: interviewer presence reduces item nonresponse 
 but introduces social desirability bias that operates in population-specific ways. 
@@ -710,7 +677,7 @@ the opposite direction typically observed in general population surveys.
 These results have practical implications for researchers and practitioners 
 designing surveys with homeless populations. 
 Self-administered surveys offer advantages for sensitive questions 
-but yield younger samples and higher missing data rates. 
+but yield higher missing data rates. 
 A hybrid approach --- using interviewers for questions requiring completeness 
 and self-administration for questions requiring candor --- may balance these trade-offs. 
 As technology-mediated survey methods become more feasible for hard-to-reach populations, 
