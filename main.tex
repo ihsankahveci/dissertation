@@ -8,7 +8,7 @@
 \usepackage[backend=biber,style=authoryear,natbib=true]{biblatex}
 \addbibresource{uwthesis.bib} % or uwthesis.bib
 \AtBeginBibliography{\uwsinglespace} % keep UW single-spaced bibliography
-\includeonly{prelim}
+%\includeonly{prelim}
 %\includeonly{chap1} % compile only chap1.tex
 %\includeonly{chap2} % compile only chap2.tex
 %\includeonly{chap3} % compile only chap3.tex
@@ -43,13 +43,19 @@
     colorlinks=true,
     linkcolor=black,
     citecolor=black,
-    urlcolor=blue
+    urlcolor=blue,
+    pdftitle={Online and Network Sampling Methods for Survey Research: A Total Survey Error Framework},
+    pdfauthor={Ihsan Kahveci}
 }
 \usepackage{fancyhdr}
 \fancypagestyle{plain}{%
     \fancyhf{}%                    % clear everything
     \fancyhead[R]{\thepage}%       % top-right page number only
     \renewcommand{\headrulewidth}{0pt}%  no header rule
+}
+\fancypagestyle{empty}{%
+    \fancyhf{}%
+    \renewcommand{\headrulewidth}{0pt}%
 }
 % Suppress tagging in tablenotes to avoid para hook imbalance
 \ExplSyntaxOn
